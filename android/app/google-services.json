@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "467508612616",
+    "project_id": "luckyround-a11ee",
+    "storage_bucket": "luckyround-a11ee.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:467508612616:android:7fe487eb6c411e2867cbbd",
+        "android_client_info": {
+          "package_name": "com.alotoday.luckyround"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBVSlOshqQ_j0VsvfRSLsQJfagkoMwBIDc"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
