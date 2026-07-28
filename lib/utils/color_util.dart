@@ -23,8 +23,9 @@ class ColorUtil {
 
   /// Chuyển Color → hex string (vd: "1F72F3" hoặc "FF1F72F3")
   static String toHex(Color color, {bool includeAlpha = false}) {
-    final alpha =
-        includeAlpha ? color.alpha.toRadixString(16).padLeft(2, '0') : '';
+    final alpha = includeAlpha
+        ? color.alpha.toRadixString(16).padLeft(2, '0')
+        : '';
     return '$alpha${color.red.toRadixString(16).padLeft(2, '0')}'
             '${color.green.toRadixString(16).padLeft(2, '0')}'
             '${color.blue.toRadixString(16).padLeft(2, '0')}'

@@ -1,14 +1,17 @@
-// ignore_for_file: non_constant_identifier_names
+import 'dart:async';
+import 'dart:ui';
+
 import 'package:easy_localization/easy_localization.dart';
-import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:lucky_round/config/app_defaults.dart';
+import 'package:lucky_round/features/app_update/widgets/app_update_gate.dart';
 import 'package:lucky_round/features/home/screen/home_screen.dart';
 import 'package:lucky_round/features/system_config/repositories/system_config_repository.dart';
-import 'package:lucky_round/services/shared_preferences/system_config_storage.dart';
+import 'package:lucky_round/services/ads/rewarded_ad_session.dart';
+import 'package:lucky_round/services/remote_config/remote_config_repository.dart';
 import 'package:lucky_round/services/shared_preferences/user_storage.dart';
-import 'package:lucky_round/widgets/button_ads_widget.dart';
 import 'package:flutter_native_splash/flutter_native_splash.dart';
 
 late SharedPreferences sharedPrefs;
@@ -22,37 +25,43 @@ void main() async {
 
   await EasyLocalization.ensureInitialized();
   sharedPrefs = await SharedPreferences.getInstance();
-  await Firebase.initializeApp();
   await _initialStorageService();
-  await _processUserAndSystemConfigStorages();
-  await AdsManager.init();
+  await SystemConfigRepository.instance.seedInitialUserData();
+
+  // Không await network trước runApp: app luôn mở và quay được kể cả khi
+  // API lỗi hoặc thiết bị offline.
   runApp(
     EasyLocalization(
       supportedLocales: const [Locale('en'), Locale('vi')],
       path: 'lib/l10n',
-      fallbackLocale: const Locale('vi'),
-      startLocale: Locale(UserStorage.instance.getUserLanguage()),
+      fallbackLocale: const Locale(AppDefaults.fallbackLanguage),
+      startLocale: Locale(
+        AppDefaults.resolveLanguage(
+          savedLanguage: UserStorage.instance.getUserLanguage(),
+          deviceLanguageCode: PlatformDispatcher.instance.locale.languageCode,
+        ),
+      ),
       child: const MyApp(),
     ),
   );
+
+  unawaited(_bootstrapRemoteServices());
 }
 
 Future<void> _initialStorageService() async {
-  String AD_ID_ANDROID = 'AD_ID_ANDROID';
-  String AD_ID_IOS = 'AD_ID_IOS';
-  String USER_LOAD_INIT_DATA = 'USER_LOAD_INIT_DATA';
-
-  if (!SystemConfigStorage.instance.isValidStringKey(AD_ID_ANDROID) ||
-      !SystemConfigStorage.instance.isValidStringKey(AD_ID_IOS)) {
-    await SystemConfigStorage.instance.initialSystemConfigStorage();
-  }
-  if (!UserStorage.instance.isValidBoolKey(USER_LOAD_INIT_DATA)) {
+  if (!UserStorage.instance.isValidBoolKey(UserStorage.USER_LOAD_INIT_DATA)) {
     await UserStorage.instance.initialUserStorage();
   }
 }
 
-Future<void> _processUserAndSystemConfigStorages() async {
-  await SystemConfigRepository.instance.processSystemConfig();
+/// Chạy nền sau `runApp()`: nạp cache → fetch config → chuẩn bị quảng cáo
+/// đúng một lần cho cả phiên. Ad được giữ lại, chỉ hiển thị khi người dùng bấm.
+Future<void> _bootstrapRemoteServices() async {
+  await RemoteConfigRepository.instance.bootstrap();
+  final snapshot = RemoteConfigRepository.instance.snapshot.value;
+  await RewardedAdSession.instance.prepareOnce(
+    snapshot.isUsable ? snapshot.config : null,
+  );
 }
 
 class MyApp extends StatelessWidget {
@@ -67,7 +76,7 @@ class MyApp extends StatelessWidget {
     SystemChrome.setSystemUIOverlayStyle(
       brightness == Brightness.dark
           ? SystemUiOverlayStyle
-              .light // Trắng
+                .light // Trắng
           : SystemUiOverlayStyle.dark, // Đen
     );
 
@@ -99,6 +108,8 @@ class MyApp extends StatelessWidget {
       locale: context.locale,
       supportedLocales: context.supportedLocales,
       localizationsDelegates: context.localizationDelegates,
+      builder: (context, child) =>
+          AppUpdateGate(child: child ?? const SizedBox.shrink()),
       home: const HomeScreen(),
     );
   }

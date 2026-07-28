@@ -1,13 +1,26 @@
 import 'package:flutter/material.dart';
 import 'package:easy_localization/easy_localization.dart';
-import 'package:lucky_round/services/shared_preferences/system_config_storage.dart';
-import 'package:lucky_round/utils/color_util.dart';
+import 'package:lucky_round/config/app_defaults.dart';
 
-class DialogWatchAdWidget extends StatelessWidget {
-  final VoidCallback onWatchAd;
+/// Trả về `true` qua `Navigator.pop` khi người dùng xác nhận xem quảng cáo.
+/// Dialog tự đóng đúng một lần; caller chịu trách nhiệm show quảng cáo.
+class DialogWatchAdWidget extends StatefulWidget {
+  const DialogWatchAdWidget({super.key});
 
-  const DialogWatchAdWidget({Key? key, required this.onWatchAd})
-    : super(key: key);
+  @override
+  State<DialogWatchAdWidget> createState() => _DialogWatchAdWidgetState();
+}
+
+class _DialogWatchAdWidgetState extends State<DialogWatchAdWidget> {
+  bool _closing = false;
+
+  /// Cờ được gán đồng bộ trước `Navigator.pop`: chạm nhanh hai lần không thể
+  /// pop hai route (lần thứ hai sẽ đóng luôn bottom sheet bên dưới).
+  void _close(bool watchAd) {
+    if (_closing) return;
+    setState(() => _closing = true);
+    Navigator.of(context).pop(watchAd);
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -65,25 +78,33 @@ class DialogWatchAdWidget extends StatelessWidget {
               children: [
                 Expanded(
                   child: ElevatedButton(
-                    onPressed: onWatchAd,
+                    onPressed: _closing ? null : () => _close(true),
                     style: ElevatedButton.styleFrom(
-                      backgroundColor: ColorUtil.fromHex(
-                        SystemConfigStorage.instance
-                            .getSystemConfigFromStorage()
-                            .primaryColor,
-                      ),
+                      backgroundColor: AppDefaults.primaryColor,
+                      disabledBackgroundColor: AppDefaults.primaryColor,
                       padding: const EdgeInsets.symmetric(vertical: 12),
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(24),
                       ),
                     ),
-                    child: Text(
-                      'watch_ad'.tr(),
-                      style: TextStyle(
-                        color: Colors.white,
-                        fontWeight: FontWeight.normal,
-                      ),
-                    ),
+                    child: _closing
+                        ? const SizedBox(
+                            width: 20,
+                            height: 20,
+                            child: CircularProgressIndicator(
+                              strokeWidth: 2,
+                              valueColor: AlwaysStoppedAnimation<Color>(
+                                Colors.white,
+                              ),
+                            ),
+                          )
+                        : Text(
+                            'watch_ad'.tr(),
+                            style: TextStyle(
+                              color: Colors.white,
+                              fontWeight: FontWeight.normal,
+                            ),
+                          ),
                   ),
                 ),
               ],
@@ -93,9 +114,10 @@ class DialogWatchAdWidget extends StatelessWidget {
               children: [
                 Expanded(
                   child: ElevatedButton(
-                    onPressed: () => Navigator.of(context).pop(),
+                    onPressed: _closing ? null : () => _close(false),
                     style: ElevatedButton.styleFrom(
                       backgroundColor: Colors.white,
+                      disabledBackgroundColor: Colors.white,
                       padding: const EdgeInsets.symmetric(vertical: 12),
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(24),
@@ -104,11 +126,7 @@ class DialogWatchAdWidget extends StatelessWidget {
                     child: Text(
                       'close'.tr(),
                       style: TextStyle(
-                        color: ColorUtil.fromHex(
-                          SystemConfigStorage.instance
-                              .getSystemConfigFromStorage()
-                              .primaryColor,
-                        ),
+                        color: AppDefaults.primaryColor,
                         fontWeight: FontWeight.normal,
                       ),
                     ),

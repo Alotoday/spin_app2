@@ -108,14 +108,13 @@ class _ActivitySpinWheelScreenState extends State<ActivitySpinWheelScreen>
           : SystemUiOverlayStyle.dark,
     );
 
-    final backgroundImage =
-        _themeCode == 'light'
-            ? 'assets/images/bg-light.png'
-            : _themeCode == 'dark'
-            ? 'assets/images/bg-dark.png'
-            : (brightness == Brightness.dark
-                ? 'assets/images/bg-dark.png'
-                : 'assets/images/bg-light.png');
+    final backgroundImage = _themeCode == 'light'
+        ? 'assets/images/bg-light.png'
+        : _themeCode == 'dark'
+        ? 'assets/images/bg-dark.png'
+        : (brightness == Brightness.dark
+              ? 'assets/images/bg-dark.png'
+              : 'assets/images/bg-light.png');
 
     return Scaffold(
       extendBodyBehindAppBar: true,
@@ -159,26 +158,25 @@ class _ActivitySpinWheelScreenState extends State<ActivitySpinWheelScreen>
               child: FortuneWheel(
                 animateFirst: false,
                 selected: _selected.stream.where((e) => e != null).cast<int>(),
-                items:
-                    _statistics.map((item) {
-                      return FortuneItem(
-                        child: Text(
-                          item.name,
-                          style: const TextStyle(
-                            fontSize: 18,
-                            fontWeight: FontWeight.bold,
-                          ),
-                        ),
-                        style: FortuneItemStyle(
-                          color: item.color,
-                          borderColor: Colors.white,
-                          textStyle: const TextStyle(
-                            fontFamily: 'SF_Pro_Rounded',
-                            fontSize: 18,
-                          ),
-                        ),
-                      );
-                    }).toList(),
+                items: _statistics.map((item) {
+                  return FortuneItem(
+                    child: Text(
+                      item.name,
+                      style: const TextStyle(
+                        fontSize: 18,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                    style: FortuneItemStyle(
+                      color: item.color,
+                      borderColor: Colors.white,
+                      textStyle: const TextStyle(
+                        fontFamily: 'SF_Pro_Rounded',
+                        fontSize: 18,
+                      ),
+                    ),
+                  );
+                }).toList(),
                 indicators: const [
                   FortuneIndicator(
                     alignment: Alignment.topCenter,
@@ -192,10 +190,9 @@ class _ActivitySpinWheelScreenState extends State<ActivitySpinWheelScreen>
                   _totalSpins++;
 
                   for (final s in _statistics) {
-                    s.percent =
-                        _totalSpins == 0
-                            ? 0
-                            : ((s.count / _totalSpins) * 100).round();
+                    s.percent = _totalSpins == 0
+                        ? 0
+                        : ((s.count / _totalSpins) * 100).round();
                   }
 
                   _resultNotifier.value = item.name;
@@ -267,13 +264,12 @@ class _ActivitySpinWheelScreenState extends State<ActivitySpinWheelScreen>
 
         final matchedItem = _statistics.firstWhere(
           (item) => item.name == result,
-          orElse:
-              () => SpinWheelItemDTO(
-                name: result,
-                color: Colors.white,
-                count: 0,
-                percent: 0,
-              ),
+          orElse: () => SpinWheelItemDTO(
+            name: result,
+            color: Colors.white,
+            count: 0,
+            percent: 0,
+          ),
         );
 
         final backgroundColor = matchedItem.color.withOpacity(0.5);
@@ -333,11 +329,10 @@ class _ActivitySpinWheelScreenState extends State<ActivitySpinWheelScreen>
                     Navigator.push(
                       context,
                       MaterialPageRoute(
-                        builder:
-                            (_) => SpinStatisticsScreen(
-                              statistics: _statistics,
-                              totalSpins: _totalSpins,
-                            ),
+                        builder: (_) => SpinStatisticsScreen(
+                          statistics: _statistics,
+                          totalSpins: _totalSpins,
+                        ),
                       ),
                     );
                   },
@@ -354,20 +349,19 @@ class _ActivitySpinWheelScreenState extends State<ActivitySpinWheelScreen>
                     Navigator.push(
                       context,
                       MaterialPageRoute(
-                        builder:
-                            (_) => CustomizeScreen(
-                              statistics: _statistics,
-                              onUpdate: (updatedList) {
-                                setState(() {
-                                  _statistics.clear();
-                                  _statistics.addAll(
-                                    updatedList.where(
-                                      (item) => item.name.trim().isNotEmpty,
-                                    ),
-                                  );
-                                });
-                              },
-                            ),
+                        builder: (_) => CustomizeScreen(
+                          statistics: _statistics,
+                          onUpdate: (updatedList) {
+                            setState(() {
+                              _statistics.clear();
+                              _statistics.addAll(
+                                updatedList.where(
+                                  (item) => item.name.trim().isNotEmpty,
+                                ),
+                              );
+                            });
+                          },
+                        ),
                       ),
                     );
                   },

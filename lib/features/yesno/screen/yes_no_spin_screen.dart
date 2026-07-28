@@ -67,14 +67,13 @@ class _YesNoSpinWheelScreenState extends State<YesNoSpinWheelScreen>
           : SystemUiOverlayStyle.dark,
     );
 
-    final backgroundImage =
-        _themeCode == 'light'
-            ? 'assets/images/bg-light.png'
-            : _themeCode == 'dark'
-            ? 'assets/images/bg-dark.png'
-            : (brightness == Brightness.dark
-                ? 'assets/images/bg-dark.png'
-                : 'assets/images/bg-light.png');
+    final backgroundImage = _themeCode == 'light'
+        ? 'assets/images/bg-light.png'
+        : _themeCode == 'dark'
+        ? 'assets/images/bg-dark.png'
+        : (brightness == Brightness.dark
+              ? 'assets/images/bg-dark.png'
+              : 'assets/images/bg-light.png');
 
     return Scaffold(
       extendBodyBehindAppBar: true,
@@ -117,33 +116,30 @@ class _YesNoSpinWheelScreenState extends State<YesNoSpinWheelScreen>
                             margin: const EdgeInsets.symmetric(horizontal: 32),
                             child: FortuneWheel(
                               animateFirst: false,
-                              selected:
-                                  _selected.stream
-                                      .where((event) => event != null)
-                                      .cast<int>(),
-                              items:
-                                  _choices.map((e) {
-                                    return FortuneItem(
-                                      child: Text(
-                                        e,
-                                        style: const TextStyle(
-                                          fontSize: 18,
-                                          fontWeight: FontWeight.bold,
-                                        ),
-                                      ),
-                                      style: FortuneItemStyle(
-                                        color:
-                                            e == "yes".tr()
-                                                ? const Color(0XFF0DFF00)
-                                                : const Color(0XFFFF3131),
-                                        borderColor: Colors.white,
-                                        textStyle: const TextStyle(
-                                          fontFamily: 'SF_Pro_Rounded',
-                                          fontSize: 20,
-                                        ),
-                                      ),
-                                    );
-                                  }).toList(),
+                              selected: _selected.stream
+                                  .where((event) => event != null)
+                                  .cast<int>(),
+                              items: _choices.map((e) {
+                                return FortuneItem(
+                                  child: Text(
+                                    e,
+                                    style: const TextStyle(
+                                      fontSize: 18,
+                                      fontWeight: FontWeight.bold,
+                                    ),
+                                  ),
+                                  style: FortuneItemStyle(
+                                    color: e == "yes".tr()
+                                        ? const Color(0XFF0DFF00)
+                                        : const Color(0XFFFF3131),
+                                    borderColor: Colors.white,
+                                    textStyle: const TextStyle(
+                                      fontFamily: 'SF_Pro_Rounded',
+                                      fontSize: 20,
+                                    ),
+                                  ),
+                                );
+                              }).toList(),
                               indicators: const [
                                 FortuneIndicator(
                                   alignment: Alignment.topCenter,
@@ -207,10 +203,9 @@ class _YesNoSpinWheelScreenState extends State<YesNoSpinWheelScreen>
           child: Container(
             height: 50,
             decoration: BoxDecoration(
-              color:
-                  value == "yes".tr()
-                      ? const Color(0XFF0DFF00).withOpacity(0.5)
-                      : const Color(0XFFFF3131).withOpacity(0.5),
+              color: value == "yes".tr()
+                  ? const Color(0XFF0DFF00).withOpacity(0.5)
+                  : const Color(0XFFFF3131).withOpacity(0.5),
               borderRadius: BorderRadius.circular(30),
             ),
             child: OCLiquidGlass(

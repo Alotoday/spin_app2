@@ -44,14 +44,13 @@ class _HomeScreenState extends State<HomeScreen> {
           : SystemUiOverlayStyle.dark,
     );
 
-    final backgroundImage =
-        _themeCode == 'light'
-            ? 'assets/images/bg-light.png'
-            : _themeCode == 'dark'
-            ? 'assets/images/bg-dark.png'
-            : (brightness == Brightness.dark
-                ? 'assets/images/bg-dark.png'
-                : 'assets/images/bg-light.png');
+    final backgroundImage = _themeCode == 'light'
+        ? 'assets/images/bg-light.png'
+        : _themeCode == 'dark'
+        ? 'assets/images/bg-dark.png'
+        : (brightness == Brightness.dark
+              ? 'assets/images/bg-dark.png'
+              : 'assets/images/bg-light.png');
 
     return Scaffold(
       extendBodyBehindAppBar: true,
@@ -191,14 +190,12 @@ class _HomeScreenState extends State<HomeScreen> {
                               text: 'film_series'.tr(),
                               imageAsset: 'assets/images/ic-film.png',
                               size: size1,
-                              onTap:
-                                  () => Navigator.push(
-                                    context,
-                                    MaterialPageRoute(
-                                      builder:
-                                          (_) => const FilmSpinWheelScreen(),
-                                    ),
-                                  ),
+                              onTap: () => Navigator.push(
+                                context,
+                                MaterialPageRoute(
+                                  builder: (_) => const FilmSpinWheelScreen(),
+                                ),
+                              ),
                             ),
                           ),
 
@@ -212,14 +209,12 @@ class _HomeScreenState extends State<HomeScreen> {
                               // đổi sang ic-music.png nếu bạn có; mình giữ path cũ để tránh lỗi asset
                               imageAsset: 'assets/images/ic-music.png',
                               size: size2,
-                              onTap:
-                                  () => Navigator.push(
-                                    context,
-                                    MaterialPageRoute(
-                                      builder:
-                                          (_) => const FoodSpinWheelScreen(),
-                                    ),
-                                  ),
+                              onTap: () => Navigator.push(
+                                context,
+                                MaterialPageRoute(
+                                  builder: (_) => const FoodSpinWheelScreen(),
+                                ),
+                              ),
                             ),
                           ),
 
@@ -232,15 +227,13 @@ class _HomeScreenState extends State<HomeScreen> {
                               text: 'game_party'.tr(),
                               imageAsset: 'assets/images/ic-game.png',
                               size: size3,
-                              onTap:
-                                  () => Navigator.push(
-                                    context,
-                                    MaterialPageRoute(
-                                      builder:
-                                          (_) =>
-                                              const ActivitySpinWheelScreen(),
-                                    ),
-                                  ),
+                              onTap: () => Navigator.push(
+                                context,
+                                MaterialPageRoute(
+                                  builder: (_) =>
+                                      const ActivitySpinWheelScreen(),
+                                ),
+                              ),
                             ),
                           ),
                         ],
@@ -267,12 +260,11 @@ class _HomeScreenState extends State<HomeScreen> {
           duration: const Duration(milliseconds: 300),
           curve: Curves.easeInOut,
           width: (_menuShown == null) ? 180 : 140,
-          height:
-              (_menuShown == null)
-                  ? 60
-                  : (_menuShown == 'lang')
-                  ? 100
-                  : 140,
+          height: (_menuShown == null)
+              ? 60
+              : (_menuShown == 'lang')
+              ? 100
+              : 140,
           decoration: BoxDecoration(borderRadius: BorderRadius.circular(50)),
           child: CustomContainerWidget(
             width: 220,
@@ -282,18 +274,16 @@ class _HomeScreenState extends State<HomeScreen> {
               duration: const Duration(milliseconds: 250),
               switchInCurve: Curves.easeInOut,
               switchOutCurve: Curves.easeInOut,
-              transitionBuilder:
-                  (child, animation) => SizeTransition(
-                    sizeFactor: animation,
-                    axis: Axis.vertical,
-                    child: child,
-                  ),
-              child:
-                  _menuShown == 'lang'
-                      ? _buildLangMenu()
-                      : _menuShown == 'theme'
-                      ? _buildThemeMenu()
-                      : _buildCollapsedMenu(),
+              transitionBuilder: (child, animation) => SizeTransition(
+                sizeFactor: animation,
+                axis: Axis.vertical,
+                child: child,
+              ),
+              child: _menuShown == 'lang'
+                  ? _buildLangMenu()
+                  : _menuShown == 'theme'
+                  ? _buildThemeMenu()
+                  : _buildCollapsedMenu(),
             ),
           ),
         ),
@@ -310,12 +300,11 @@ class _HomeScreenState extends State<HomeScreen> {
           child: InkWell(
             onTap: () => setState(() => _menuShown = 'theme'),
             child: _buildIconWithArrow(
-              iconPath:
-                  _themeCode == 'auto'
-                      ? 'assets/images/bg-auto.png'
-                      : _themeCode == 'light'
-                      ? 'assets/images/bg-light.png'
-                      : 'assets/images/bg-dark.png',
+              iconPath: _themeCode == 'auto'
+                  ? 'assets/images/bg-auto.png'
+                  : _themeCode == 'light'
+                  ? 'assets/images/bg-light.png'
+                  : 'assets/images/bg-dark.png',
             ),
           ),
         ),
@@ -324,10 +313,9 @@ class _HomeScreenState extends State<HomeScreen> {
           child: InkWell(
             onTap: () => setState(() => _menuShown = 'lang'),
             child: _buildIconWithArrow(
-              iconPath:
-                  _langCode == 'vi'
-                      ? 'assets/images/VN.png'
-                      : 'assets/images/ENG.png',
+              iconPath: _langCode == 'vi'
+                  ? 'assets/images/VN.png'
+                  : 'assets/images/ENG.png',
             ),
           ),
         ),
@@ -339,44 +327,40 @@ class _HomeScreenState extends State<HomeScreen> {
     return Column(
       key: const ValueKey('langMenu'),
       mainAxisSize: MainAxisSize.min,
-      children:
-          ['vi', 'en'].map((code) {
-            return InkWell(
-              onTap: () {
-                context.setLocale(Locale(code));
-                setState(() {
-                  _langCode = code;
-                  _menuShown = null;
-                });
-                UserStorage.instance.updateUserLanguage(code);
-              },
-              child: Padding(
-                padding: const EdgeInsets.symmetric(
-                  vertical: 6,
-                  horizontal: 10,
+      children: ['vi', 'en'].map((code) {
+        return InkWell(
+          onTap: () {
+            context.setLocale(Locale(code));
+            setState(() {
+              _langCode = code;
+              _menuShown = null;
+            });
+            UserStorage.instance.updateUserLanguage(code);
+          },
+          child: Padding(
+            padding: const EdgeInsets.symmetric(vertical: 6, horizontal: 10),
+            child: Row(
+              children: [
+                ClipOval(
+                  child: Image.asset(
+                    code == 'vi'
+                        ? 'assets/images/VN.png'
+                        : 'assets/images/ENG.png',
+                    width: 24,
+                    height: 24,
+                    fit: BoxFit.cover,
+                  ),
                 ),
-                child: Row(
-                  children: [
-                    ClipOval(
-                      child: Image.asset(
-                        code == 'vi'
-                            ? 'assets/images/VN.png'
-                            : 'assets/images/ENG.png',
-                        width: 24,
-                        height: 24,
-                        fit: BoxFit.cover,
-                      ),
-                    ),
-                    const SizedBox(width: 8),
-                    Text(
-                      code == 'vi' ? 'vietnamese'.tr() : 'english'.tr(),
-                      style: const TextStyle(fontSize: 16, color: Colors.white),
-                    ),
-                  ],
+                const SizedBox(width: 8),
+                Text(
+                  code == 'vi' ? 'vietnamese'.tr() : 'english'.tr(),
+                  style: const TextStyle(fontSize: 16, color: Colors.white),
                 ),
-              ),
-            );
-          }).toList(),
+              ],
+            ),
+          ),
+        );
+      }).toList(),
     );
   }
 
@@ -390,45 +374,41 @@ class _HomeScreenState extends State<HomeScreen> {
     return Column(
       key: const ValueKey('themeMenu'),
       mainAxisSize: MainAxisSize.min,
-      children:
-          themes.entries.map((entry) {
-            return InkWell(
-              onTap: () {
-                setState(() {
-                  _themeCode = entry.key;
-                  _menuShown = null;
-                });
-                UserStorage.instance.updateUserTheme(entry.key);
-              },
-              child: Padding(
-                padding: const EdgeInsets.symmetric(
-                  vertical: 6,
-                  horizontal: 10,
+      children: themes.entries.map((entry) {
+        return InkWell(
+          onTap: () {
+            setState(() {
+              _themeCode = entry.key;
+              _menuShown = null;
+            });
+            UserStorage.instance.updateUserTheme(entry.key);
+          },
+          child: Padding(
+            padding: const EdgeInsets.symmetric(vertical: 6, horizontal: 10),
+            child: Row(
+              children: [
+                ClipOval(
+                  child: Image.asset(
+                    entry.value,
+                    width: 24,
+                    height: 24,
+                    fit: BoxFit.cover,
+                  ),
                 ),
-                child: Row(
-                  children: [
-                    ClipOval(
-                      child: Image.asset(
-                        entry.value,
-                        width: 24,
-                        height: 24,
-                        fit: BoxFit.cover,
-                      ),
-                    ),
-                    const SizedBox(width: 8),
-                    Text(
-                      entry.key == 'auto'
-                          ? 'auto'.tr()
-                          : entry.key == 'light'
-                          ? 'light'.tr()
-                          : 'dark'.tr(),
-                      style: const TextStyle(fontSize: 16, color: Colors.white),
-                    ),
-                  ],
+                const SizedBox(width: 8),
+                Text(
+                  entry.key == 'auto'
+                      ? 'auto'.tr()
+                      : entry.key == 'light'
+                      ? 'light'.tr()
+                      : 'dark'.tr(),
+                  style: const TextStyle(fontSize: 16, color: Colors.white),
                 ),
-              ),
-            );
-          }).toList(),
+              ],
+            ),
+          ),
+        );
+      }).toList(),
     );
   }
 

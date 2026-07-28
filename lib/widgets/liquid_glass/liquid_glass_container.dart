@@ -333,8 +333,9 @@ class _RenderLiquidGlassGroup extends RenderProxyBox {
               ? rect.size.width
               : rect.size.height) /
           2;
-      final clampedRadius =
-          shape.borderRadius > maxRadius ? maxRadius : shape.borderRadius;
+      final clampedRadius = shape.borderRadius > maxRadius
+          ? maxRadius
+          : shape.borderRadius;
 
       shapes.add(ShapeData(rect.center, rect.size, clampedRadius, shape.color));
     }
@@ -521,13 +522,12 @@ class OCLiquidGlass extends SingleChildRenderObjectWidget {
   @override
   Widget? get child {
     // Adjust the shadow offset if the background is translucent.
-    final shadow =
-        this.shadow != null
-            ? this.shadow?.copyWith(
-              blurStyle: BlurStyle.outer,
-              offset: const Offset(0, 0),
-            )
-            : this.shadow;
+    final shadow = this.shadow != null
+        ? this.shadow?.copyWith(
+            blurStyle: BlurStyle.outer,
+            offset: const Offset(0, 0),
+          )
+        : this.shadow;
 
     return Container(
       clipBehavior: Clip.antiAlias,

@@ -57,14 +57,13 @@ class _SpinStatisticsScreenState extends State<SpinStatisticsScreen>
           : SystemUiOverlayStyle.dark,
     );
 
-    final backgroundImage =
-        themeCode == 'light'
-            ? 'assets/images/bg-light.png'
-            : themeCode == 'dark'
-            ? 'assets/images/bg-dark.png'
-            : (brightness == Brightness.dark
-                ? 'assets/images/bg-dark.png'
-                : 'assets/images/bg-light.png');
+    final backgroundImage = themeCode == 'light'
+        ? 'assets/images/bg-light.png'
+        : themeCode == 'dark'
+        ? 'assets/images/bg-dark.png'
+        : (brightness == Brightness.dark
+              ? 'assets/images/bg-dark.png'
+              : 'assets/images/bg-light.png');
 
     return Scaffold(
       extendBodyBehindAppBar: true,
@@ -102,8 +101,8 @@ class _SpinStatisticsScreenState extends State<SpinStatisticsScreen>
                         ),
                         child: ListView.separated(
                           itemCount: widget.statistics.length,
-                          separatorBuilder:
-                              (_, __) => const SizedBox(height: 20),
+                          separatorBuilder: (_, __) =>
+                              const SizedBox(height: 20),
                           itemBuilder: (context, index) {
                             final item = widget.statistics[index];
                             return _buildStatBar(

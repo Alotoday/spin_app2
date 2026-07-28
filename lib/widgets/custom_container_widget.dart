@@ -22,8 +22,9 @@ class CustomContainerWidget extends StatelessWidget {
       width: width,
       height: (height != null) ? height : null,
       decoration: BoxDecoration(
-        color:
-            (background != null) ? background : Colors.white.withOpacity(0.4),
+        color: (background != null)
+            ? background
+            : Colors.white.withOpacity(0.4),
         boxShadow: [
           BoxShadow(
             color: Colors.black.withOpacity(0.1),

@@ -27,57 +27,56 @@ class HeaderWidget extends StatelessWidget {
           Positioned(
             left: 20,
             top: (style == HeaderStyle.style1) ? 5 : 10,
-            child:
-                style == HeaderStyle.style1
-                    ? Image.asset('assets/images/logo-header.png', height: 60)
-                    : (style == HeaderStyle.style2)
-                    ? GestureDetector(
-                      onTap: () {
-                        if (onPop != null) {
-                          onPop!();
-                        } else {
-                          Navigator.pop(context);
-                        }
-                      },
-                      child: CustomContainerWidget(
-                        width: 50,
-                        height: 50,
-                        borderRadius: 50,
-                        child: const Icon(
-                          Icons.arrow_back_ios_new_outlined,
-                          color: Colors.white,
-                          size: 20,
-                        ),
-                      ),
-                    )
-                    : GestureDetector(
-                      onTap: () => Navigator.pop(context),
-                      child: CustomContainerWidget(
-                        width: 100,
-                        height: 50,
-                        borderRadius: 50,
-                        child: Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                          crossAxisAlignment: CrossAxisAlignment.center,
-                          children: [
-                            SizedBox(
-                              width: 20,
-                              height: 20,
-                              child: const Icon(
-                                Icons.arrow_back_ios_new_outlined,
-                                color: Colors.white,
-                                size: 20,
-                              ),
-                            ),
-                            Image.asset(
-                              'assets/images/ic-spinwheel.png',
-                              width: 28,
-                              height: 28,
-                            ),
-                          ],
-                        ),
+            child: style == HeaderStyle.style1
+                ? Image.asset('assets/images/logo-header.png', height: 60)
+                : (style == HeaderStyle.style2)
+                ? GestureDetector(
+                    onTap: () {
+                      if (onPop != null) {
+                        onPop!();
+                      } else {
+                        Navigator.pop(context);
+                      }
+                    },
+                    child: CustomContainerWidget(
+                      width: 50,
+                      height: 50,
+                      borderRadius: 50,
+                      child: const Icon(
+                        Icons.arrow_back_ios_new_outlined,
+                        color: Colors.white,
+                        size: 20,
                       ),
                     ),
+                  )
+                : GestureDetector(
+                    onTap: () => Navigator.pop(context),
+                    child: CustomContainerWidget(
+                      width: 100,
+                      height: 50,
+                      borderRadius: 50,
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                        crossAxisAlignment: CrossAxisAlignment.center,
+                        children: [
+                          SizedBox(
+                            width: 20,
+                            height: 20,
+                            child: const Icon(
+                              Icons.arrow_back_ios_new_outlined,
+                              color: Colors.white,
+                              size: 20,
+                            ),
+                          ),
+                          Image.asset(
+                            'assets/images/ic-spinwheel.png',
+                            width: 28,
+                            height: 28,
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
           ),
 
           // Title (always centered if available)

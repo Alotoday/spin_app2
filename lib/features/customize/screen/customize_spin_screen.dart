@@ -4,9 +4,8 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:lucky_round/dtos/spin_wheel_item_dto.dart';
-import 'package:lucky_round/services/shared_preferences/system_config_storage.dart';
+import 'package:lucky_round/config/app_defaults.dart';
 import 'package:lucky_round/services/shared_preferences/user_storage.dart';
-import 'package:lucky_round/utils/color_util.dart';
 import 'package:lucky_round/widgets/custom_container_widget.dart';
 import 'package:lucky_round/widgets/header_widget.dart';
 import 'package:lucky_round/widgets/liquid_glass/liquid_glass_setting.dart';
@@ -38,10 +37,9 @@ class _CustomizeScreenState extends State<CustomizeScreen>
   @override
   void initState() {
     super.initState();
-    _controllers =
-        widget.statistics
-            .map((e) => TextEditingController(text: e.name))
-            .toList();
+    _controllers = widget.statistics
+        .map((e) => TextEditingController(text: e.name))
+        .toList();
     _itemsNotifier = ValueNotifier(List.from(widget.statistics));
     _expandedColorPickerIndex = ValueNotifier(null);
 
@@ -105,8 +103,9 @@ class _CustomizeScreenState extends State<CustomizeScreen>
   }
 
   void _toggleColorPicker(int index) {
-    _expandedColorPickerIndex.value =
-        _expandedColorPickerIndex.value == index ? null : index;
+    _expandedColorPickerIndex.value = _expandedColorPickerIndex.value == index
+        ? null
+        : index;
   }
 
   void _addNewItem() {
@@ -131,8 +130,9 @@ class _CustomizeScreenState extends State<CustomizeScreen>
         filtered.add(_itemsNotifier.value[i]);
       }
     }
-    _controllers =
-        filtered.map((e) => TextEditingController(text: e.name)).toList();
+    _controllers = filtered
+        .map((e) => TextEditingController(text: e.name))
+        .toList();
     _itemsNotifier.value = filtered;
     widget.onUpdate(filtered);
   }
@@ -147,19 +147,21 @@ class _CustomizeScreenState extends State<CustomizeScreen>
           : SystemUiOverlayStyle.dark,
     );
 
-    final backgroundImage =
-        themeCode == 'light'
-            ? 'assets/images/bg-light.png'
-            : themeCode == 'dark'
-            ? 'assets/images/bg-dark.png'
-            : (brightness == Brightness.dark
-                ? 'assets/images/bg-dark.png'
-                : 'assets/images/bg-light.png');
+    final backgroundImage = themeCode == 'light'
+        ? 'assets/images/bg-light.png'
+        : themeCode == 'dark'
+        ? 'assets/images/bg-dark.png'
+        : (brightness == Brightness.dark
+              ? 'assets/images/bg-dark.png'
+              : 'assets/images/bg-light.png');
 
-    return WillPopScope(
-      onWillPop: () async {
+    // `canPop: true` giữ nguyên hành vi cũ (`onWillPop` luôn trả `true`, chỉ dùng
+    // để dọn item rỗng) và là điều kiện để predictive back của Android 16 chạy.
+    return PopScope(
+      canPop: true,
+      onPopInvokedWithResult: (didPop, result) {
+        if (!didPop) return;
         _removeEmptyItemsBeforeExit();
-        return true;
       },
       child: Scaffold(
         extendBodyBehindAppBar: true,
@@ -198,9 +200,7 @@ class _CustomizeScreenState extends State<CustomizeScreen>
                         child: Column(
                           children: [
                             Expanded(
-                              child: ValueListenableBuilder<
-                                List<SpinWheelItemDTO>
-                              >(
+                              child: ValueListenableBuilder<List<SpinWheelItemDTO>>(
                                 valueListenable: _itemsNotifier,
                                 builder: (context, items, _) {
                                   return ListView.builder(
@@ -220,11 +220,10 @@ class _CustomizeScreenState extends State<CustomizeScreen>
                                                 Expanded(
                                                   flex: 1,
                                                   child: GestureDetector(
-                                                    onTap:
-                                                        () =>
-                                                            _toggleColorPicker(
-                                                              index,
-                                                            ),
+                                                    onTap: () =>
+                                                        _toggleColorPicker(
+                                                          index,
+                                                        ),
                                                     child: Container(
                                                       decoration: BoxDecoration(
                                                         color: Colors.white
@@ -246,13 +245,11 @@ class _CustomizeScreenState extends State<CustomizeScreen>
                                                             height: 28,
                                                             decoration: BoxDecoration(
                                                               color: item.color,
-                                                              shape:
-                                                                  BoxShape
-                                                                      .circle,
+                                                              shape: BoxShape
+                                                                  .circle,
                                                               border: Border.all(
-                                                                color:
-                                                                    Colors
-                                                                        .white,
+                                                                color: Colors
+                                                                    .white,
                                                                 width: 1,
                                                               ),
                                                             ),
@@ -274,12 +271,11 @@ class _CustomizeScreenState extends State<CustomizeScreen>
                                                                   expandedIndex ==
                                                                           index
                                                                       ? Icons
-                                                                          .keyboard_arrow_up_rounded
+                                                                            .keyboard_arrow_up_rounded
                                                                       : Icons
-                                                                          .keyboard_arrow_down_rounded,
-                                                                  color:
-                                                                      Colors
-                                                                          .black,
+                                                                            .keyboard_arrow_down_rounded,
+                                                                  color: Colors
+                                                                      .black,
                                                                 ),
                                                           ),
                                                         ],
@@ -308,10 +304,8 @@ class _CustomizeScreenState extends State<CustomizeScreen>
                                                           child: TextField(
                                                             controller:
                                                                 controller,
-                                                            onChanged:
-                                                                (
-                                                                  value,
-                                                                ) => _updateItem(
+                                                            onChanged: (value) =>
+                                                                _updateItem(
                                                                   index,
                                                                   item.copyWith(
                                                                     name: value,
@@ -335,11 +329,11 @@ class _CustomizeScreenState extends State<CustomizeScreen>
                                                         GestureDetector(
                                                           onTap:
                                                               items.length <= 2
-                                                                  ? null
-                                                                  : () =>
-                                                                      _removeItem(
-                                                                        index,
-                                                                      ),
+                                                              ? null
+                                                              : () =>
+                                                                    _removeItem(
+                                                                      index,
+                                                                    ),
                                                           child: Container(
                                                             margin:
                                                                 const EdgeInsets.only(
@@ -350,21 +344,17 @@ class _CustomizeScreenState extends State<CustomizeScreen>
                                                             decoration: BoxDecoration(
                                                               color:
                                                                   items.length <=
-                                                                          2
-                                                                      ? Colors
-                                                                          .grey
-                                                                      : Colors
-                                                                          .red,
-                                                              shape:
-                                                                  BoxShape
-                                                                      .circle,
+                                                                      2
+                                                                  ? Colors.grey
+                                                                  : Colors.red,
+                                                              shape: BoxShape
+                                                                  .circle,
                                                             ),
                                                             child: const Center(
                                                               child: Icon(
                                                                 Icons.close,
-                                                                color:
-                                                                    Colors
-                                                                        .white,
+                                                                color: Colors
+                                                                    .white,
                                                                 size: 16,
                                                               ),
                                                             ),
@@ -379,11 +369,7 @@ class _CustomizeScreenState extends State<CustomizeScreen>
                                             ValueListenableBuilder<int?>(
                                               valueListenable:
                                                   _expandedColorPickerIndex,
-                                              builder: (
-                                                context,
-                                                expandedIndex,
-                                                _,
-                                              ) {
+                                              builder: (context, expandedIndex, _) {
                                                 if (expandedIndex != index)
                                                   return const SizedBox.shrink();
                                                 return Container(
@@ -404,39 +390,37 @@ class _CustomizeScreenState extends State<CustomizeScreen>
                                                   child: Wrap(
                                                     spacing: 10,
                                                     runSpacing: 10,
-                                                    children:
-                                                        _defaultColors.map((
-                                                          color,
-                                                        ) {
-                                                          return GestureDetector(
-                                                            onTap: () {
-                                                              _updateItem(
-                                                                index,
-                                                                item.copyWith(
-                                                                  color: color,
-                                                                ),
-                                                              );
-                                                              _toggleColorPicker(
-                                                                index,
-                                                              );
-                                                            },
-                                                            child: Container(
-                                                              width: 30,
-                                                              height: 30,
-                                                              decoration: BoxDecoration(
-                                                                color: color,
-                                                                shape:
-                                                                    BoxShape
-                                                                        .circle,
-                                                                border: Border.all(
-                                                                  color:
-                                                                      Colors
-                                                                          .white,
-                                                                ),
-                                                              ),
+                                                    children: _defaultColors.map((
+                                                      color,
+                                                    ) {
+                                                      return GestureDetector(
+                                                        onTap: () {
+                                                          _updateItem(
+                                                            index,
+                                                            item.copyWith(
+                                                              color: color,
                                                             ),
                                                           );
-                                                        }).toList(),
+                                                          _toggleColorPicker(
+                                                            index,
+                                                          );
+                                                        },
+                                                        child: Container(
+                                                          width: 30,
+                                                          height: 30,
+                                                          decoration:
+                                                              BoxDecoration(
+                                                                color: color,
+                                                                shape: BoxShape
+                                                                    .circle,
+                                                                border: Border.all(
+                                                                  color: Colors
+                                                                      .white,
+                                                                ),
+                                                              ),
+                                                        ),
+                                                      );
+                                                    }).toList(),
                                                   ),
                                                 );
                                               },
@@ -458,14 +442,11 @@ class _CustomizeScreenState extends State<CustomizeScreen>
                                 return ElevatedButton(
                                   onPressed: isMaxReached ? null : _addNewItem,
                                   style: ElevatedButton.styleFrom(
-                                    backgroundColor:
-                                        isMaxReached
-                                            ? Colors.white
-                                            : ColorUtil.fromHex(
-                                              SystemConfigStorage.instance
-                                                  .getSystemConfigFromStorage()
-                                                  .primaryColor,
-                                            ).withOpacity(0.9),
+                                    backgroundColor: isMaxReached
+                                        ? Colors.white
+                                        : AppDefaults.primaryColor.withOpacity(
+                                            0.9,
+                                          ),
                                     shape: RoundedRectangleBorder(
                                       borderRadius: BorderRadius.circular(40),
                                     ),
