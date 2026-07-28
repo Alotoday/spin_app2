@@ -1,4 +1,5 @@
 # Miscellaneous
+tool/bin/
 *.class
 *.log
 *.pyc
@@ -33,6 +34,12 @@ migrate_working_dir/
 .pub/
 /build/
 
+# Firebase config (dự án đã gỡ Firebase — không đưa lại vào repo)
+android/app/google-services.json
+ios/Runner/GoogleService-Info.plist
+macos/Runner/GoogleService-Info.plist
+lib/firebase_options.dart
+
 # Symbolication related
 app.*.symbols
 
@@ -43,3 +50,13 @@ app.*.map.json
 /android/app/debug
 /android/app/profile
 /android/app/release
+/android/build/
+/android/app/build/
+
+# ai-team-framework:generated - Project-Scoped Safe Autopilot (v1.2.0)
+.ai-team/quarantine/
+.ai-team/autopilot-requests/
+.ai-team/runtime/
+
+# ai-team-framework:generated - Project-Scoped Safe Autopilot (v1.2.0)
+.ai-team-backup/
