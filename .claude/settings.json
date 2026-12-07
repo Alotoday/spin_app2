@@ -1,0 +1,119 @@
+﻿{
+  "_comment": "ai-team-framework:generated - xem docs/security-permissions.md de biet ly do tung rule. File nay duoc installer copy thanh .claude/settings.json trong repo dich; spin_app2 se duoc thay the boi installer.",
+  "env": {
+    "CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS": "1",
+    "AI_TEAM_PROJECT_ROOT": "D:\\projects\\huongnguyenads\\spin_app2"
+  },
+  "permissions": {
+    "defaultMode": "default",
+    "allow": [
+      "Read",
+      "Grep",
+      "Glob",
+      "Edit",
+      "Write",
+      "TaskCreate",
+      "TaskList",
+      "TaskUpdate",
+      "TaskGet",
+      "SendMessage",
+      "Bash(git status:*)",
+      "Bash(git diff:*)",
+      "Bash(git log:*)",
+      "Bash(git show:*)"
+    ],
+    "ask": [
+      "Bash(git commit:*)",
+      "Bash(git push:*)",
+      "Bash(git merge:*)",
+      "Bash(git rebase:*)",
+      "Bash(git tag:*)",
+      "Bash(npm publish:*)",
+      "Bash(*deploy*:*)",
+      "Bash(*migrate*:*)",
+      "Bash(*project-file-guard.ps1* -Action approve_delete -OperationId *)",
+      "Bash(*project-file-guard.ps1* -Action approve_restore_overwrite -OperationId *)",
+      "Bash(*project-file-guard.ps1* -Action approve_move_path -OperationId *)",
+      "Bash(*project-file-guard.ps1* -Action approve_rename_path -OperationId *)"
+    ],
+    "deny": [
+      "Bash(git push --force*:*)",
+      "Bash(git push -f*:*)",
+      "Bash(git reset --hard:*)",
+      "Bash(git clean -f*:*)",
+      "Bash(rm -rf /*)",
+      "Read(**/.env)",
+      "Read(**/.env.*)",
+      "Read(**/*.pem)",
+      "Read(**/*.key)",
+      "Read(**/id_rsa*)",
+      "Read(**/*credential*)",
+      "Read(**/*.keystore)",
+      "Read(**/service-account*.json)",
+      "Read(**/*.p12)",
+      "Read(**/*.jks)"
+    ]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File \"$CLAUDE_PROJECT_DIR/.claude/hooks/pre-tool-use-guard.ps1\"",
+            "timeout": 15
+          },
+          {
+            "type": "command",
+            "command": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File \"$CLAUDE_PROJECT_DIR/.claude/hooks/control-plane-guard.ps1\"",
+            "timeout": 15
+          },
+          {
+            "type": "command",
+            "command": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File \"$CLAUDE_PROJECT_DIR/.claude/hooks/controlled-autopilot-command-guard.ps1\"",
+            "timeout": 15
+          },
+          {
+            "type": "command",
+            "command": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File \"$CLAUDE_PROJECT_DIR/.claude/hooks/graphify-dirty-tracker.ps1\"",
+            "timeout": 15
+          }
+        ]
+      }
+    ],
+    "TaskCreated": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File \"$CLAUDE_PROJECT_DIR/.claude/hooks/task-created-gate-guard.ps1\"",
+            "timeout": 15
+          }
+        ]
+      }
+    ],
+    "TaskCompleted": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File \"$CLAUDE_PROJECT_DIR/.claude/hooks/task-completed-quality-guard.ps1\"",
+            "timeout": 15
+          }
+        ]
+      }
+    ],
+    "TeammateIdle": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File \"$CLAUDE_PROJECT_DIR/.claude/hooks/teammate-idle-continue.ps1\"",
+            "timeout": 15
+          }
+        ]
+      }
+    ]
+  }
+}

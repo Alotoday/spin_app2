@@ -1,0 +1,15 @@
+{
+  "stacks": [
+    "flutter",
+    "jvm",
+    "swift",
+    "web"
+  ],
+  "extras": [],
+  "plugins": [
+    "pm-core",
+    "pm-eng",
+    "pm-uiux",
+    "pm-webtest"
+  ]
+}

@@ -1,0 +1,16 @@
+﻿
+# ai-team-framework:generated - Graphify privacy/scope (delta v1.2.1) - khong index control-plane cua framework
+.git/
+.ai-team/
+.claude/
+graphify-out/
+.mcp.json
+node_modules/
+vendor/
+build/
+dist/
+.dart_tool/
+cache/
+tmp/
+temp/
+.ai-team-backup/
