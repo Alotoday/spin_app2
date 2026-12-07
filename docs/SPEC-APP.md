@@ -78,7 +78,7 @@ Hộp thoại: **Hết điểm**, **Cập nhật app** (tuỳ chọn/bắt buộ
 ### 3.5 Tạo / sửa vòng quay
 - Tên (bắt buộc, ≤ 40 ký tự), danh sách mục (2–30 mục, mỗi mục ≤ 40 ký tự): thêm, sửa, xoá, kéo sắp xếp, nhập nhanh nhiều dòng.
 - Mỗi mục: **màu** (tự gán theo bảng màu, đổi được) và **trọng số** 1–10 (mặc định 1; ẩn trong "Nâng cao").
-- **Skin vòng quay**: 8 skin; 3 miễn phí, 5 khoá — mở bằng **1 rewarded / skin** (hộp thoại Mở khoá skin). Mở khoá vĩnh viễn (xem câu hỏi mở).
+- **Skin vòng quay**: 8 skin; 3 miễn phí, 5 khoá — mở bằng **1 rewarded / skin** (hộp thoại Mở khoá skin). Mở khoá **vĩnh viễn** (đã chốt).
 - Âm thanh quay: bật/tắt + 3 kiểu tiếng.
 - Thời lượng quay: 2–10 giây (mặc định 4).
 - Nút **Lưu**, **Nhân bản**, **Xoá** (hộp thoại xác nhận).
@@ -203,7 +203,7 @@ Luồng bấm QUAY:
 ## 10. Thống kê gửi về AdHub
 
 - Theo `SPEC-ADHUB.md` mục 6: 1 bản tóm tắt / phiên (ngày, version code, country theo locale, lang, first_open_date, đếm req/show/fail mỗi định dạng). Không gửi gì khác.
-- Gửi khi `telemetry.enabled` true; lưu hàng đợi cục bộ tối đa 7 ngày; lỗi thì thử lại lần mở sau (≤ 3 lần).
+- Gửi cho **mọi người dùng** (không phụ thuộc consent quảng cáo, đã chốt) khi `telemetry.enabled` true; lưu hàng đợi cục bộ tối đa 7 ngày; lỗi thì thử lại lần mở sau (≤ 3 lần).
 - Hành vi trước khi có AdHub: hàng đợi bị bỏ sau 7 ngày, không ảnh hưởng app.
 
 ## 11. Chuyển dữ liệu người dùng cũ (nhẹ, phòng trường hợp máy còn bản cũ)
@@ -223,7 +223,7 @@ Bản cũ đã bỏ nên không cần chuyển dữ liệu phức tạp. Chỉ l
 - Điểm không quy đổi tiền/quà; ghi rõ ở Onboarding và Kiếm điểm.
 - Rewarded luôn do người dùng chủ động; interstitial không bất ngờ (chỉ sau khi đóng kết quả), không đặt gần nút bấm.
 - Play Console: Content rating 12+ (IARC), Target audience 13+ (không chọn nhóm trẻ em để không vào Families policy), Ads = Có, cập nhật **Data safety** (mục 13), link privacy policy.
-- `app-ads.txt` trên domain website nhà phát triển.
+- Play Console → Website nhà phát triển: `https://huongnguyenads.com`; `app-ads.txt` phải có tại `https://huongnguyenads.com/app-ads.txt`.
 - Target SDK theo yêu cầu Play hiện hành (API 35+ khi phát hành).
 
 ## 13. Data safety (gợi ý khai báo)

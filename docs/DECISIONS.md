@@ -37,11 +37,11 @@
 | Q1 | ~~Tương thích bản cũ?~~ | **Đã trả lời**: bản cũ bỏ, không tương thích ngược |
 | Q2 | ~~Điểm cho bản cài mới?~~ | **Đã trả lời**: 10 |
 | Q3 | ~~Chủ đề có sẵn có tốn điểm?~~ | **Đã trả lời**: có, mọi vòng như nhau |
-| Q4 | Skin mở bằng rewarded là vĩnh viễn hay 24 giờ? | Vĩnh viễn |
-| Q5 | Thống kê ẩn danh gửi cho mọi người dùng hay chỉ người đã đồng ý consent? | Gửi cho mọi người (mã ngẫu nhiên, không dùng cho quảng cáo), khai báo rõ trong privacy policy và Data safety |
-| Q6 | "Website nhà phát triển" trên Play Console là gì? `app-ads.txt` phải nằm ở gốc domain đó | Đặt website là `https://huongnguyenads.com` và đặt `app-ads.txt` ở gốc domain đó |
+| Q4 | ~~Skin vĩnh viễn hay 24 giờ?~~ | **Đã trả lời**: vĩnh viễn |
+| Q5 | ~~Thống kê ẩn danh gửi cho ai?~~ | **Đã trả lời**: mọi người dùng, ghi rõ trong privacy policy và Data safety |
+| Q6 | ~~Website nhà phát triển?~~ | **Đã trả lời**: `https://huongnguyenads.com`, `app-ads.txt` ở gốc domain đó |
 | Q7 | Tên nhà phát triển và email liên hệ ghi trong privacy policy? | Lấy đúng tên + email hiển thị trên Play Console |
-| Q8 | AdHub để repo riêng? | Repo riêng `Alotoday/adhub` (private) |
+| Q8 | ~~AdHub repo riêng?~~ | **Đã trả lời**: repo riêng `Alotoday/adhub` (private) |
 
 ## 2026-12-07
 

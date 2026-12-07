@@ -43,6 +43,7 @@ Mọi thông tin theo từng nơi cài đặt nằm trong **một file cấu hì
 | `timezone` | `Asia/Ho_Chi_Minh` | Múi giờ chốt "ngày" trong thống kê |
 | `site_name`, `contact_email` | | Hiện trong trang privacy policy |
 | `public_dir` | `public/` | Thư mục chứa JSON tĩnh xuất bản |
+| `app_ads_txt_path`, `root_domain` | `/home/.../public_html/app-ads.txt`, `huongnguyenads.com` | Nơi ghi `app-ads.txt` ở gốc domain website nhà phát triển (mục 8) |
 
 - Có **trình cài đặt** `install.php`: kiểm tra phiên bản PHP/extension, quyền ghi thư mục, nhập thông tin DB và admin, tạo bảng, ghi `config.php`, sau đó tự khoá (xoá hoặc tạo file `install.lock`).
 - Có `docs/INSTALL.md` trong repo AdHub: hướng dẫn upload lên hosting mới (cPanel), trỏ domain/subdomain, chạy cài đặt, bật HTTPS.
@@ -64,7 +65,7 @@ adhub/
   docs/INSTALL.md
 ```
 
-Repo: đề xuất repo riêng `Alotoday/adhub` (xem câu hỏi mở).
+Repo: **repo riêng `Alotoday/adhub`** (private) — đã chốt. Đặc tả này là nguồn ban đầu; khi tạo repo, copy file này sang `docs/SPEC.md` của repo đó.
 
 ## 3. Mô hình dữ liệu (MySQL, mọi bảng có `db_prefix`)
 
@@ -215,6 +216,8 @@ App gửi **1 bản tóm tắt cho mỗi phiên** (gửi khi phiên sau mở app
 - Server **băm** `iid` bằng HMAC(`app_secret`) trước khi lưu; không lưu IP sau khi xử lý rate limit.
 - Phản hồi: `204` khi nhận; `400` sai định dạng; `429` vượt giới hạn. App không retry quá 3 lần, bỏ dữ liệu cũ hơn 7 ngày.
 
+Telemetry gửi cho **mọi người dùng** (đã chốt), kể cả khi không đồng ý consent quảng cáo, vì chỉ là mã ngẫu nhiên không dùng cho quảng cáo; privacy policy và Data safety phải ghi rõ.
+
 Chống spam (config công khai, không có API key):
 - Kích thước body tối đa 16 KB, tối đa 20 phiên/request.
 - Rate limit theo IP: 30 request/giờ (lưu tạm bảng `rate_limits` hoặc file), vượt → 429.
@@ -240,7 +243,10 @@ Giao diện:
 - Mỗi app có trang công khai: `{base_url}/privacy/{app_code}` (mặc định theo `Accept-Language`, có nút EN/VI, hoặc `?lang=vi`).
 - Nội dung soạn bằng Markdown trong admin, mẫu ban đầu lấy từ `docs/PRIVACY-POLICY-DRAFT.md`; tự thay `{app_name}`, `{contact_email}`, `{updated_date}`.
 - Tương tự có `{base_url}/terms/{app_code}` (điều khoản sử dụng ngắn).
-- `app-ads.txt`: admin nhập nội dung (dòng `google.com, pub-XXXXXXXXXXXXXXXX, DIRECT, f08c47fec0942fa0`), AdHub ghi ra `public/app-ads.txt`. **Lưu ý**: AdMob tìm `app-ads.txt` ở gốc của domain "Website nhà phát triển" khai báo trên Play Console (xem câu hỏi mở về domain).
+- `app-ads.txt`: admin nhập nội dung (dòng `google.com, pub-XXXXXXXXXXXXXXXX, DIRECT, f08c47fec0942fa0`).
+  - AdMob tìm file ở **gốc domain "Website nhà phát triển"** khai báo trên Play Console. Đã chốt website là `https://huongnguyenads.com` → file phải có tại `https://huongnguyenads.com/app-ads.txt` (không phải trên subdomain `api.`).
+  - `config.php` có khoá `app_ads_txt_path` (đường dẫn tuyệt đối tới document root của domain gốc trên cùng hosting, vd `/home/user/public_html/app-ads.txt`). Có giá trị → AdHub ghi file vào đó khi lưu. Để trống → AdHub chỉ hiện nội dung + nút tải về để admin tự upload.
+  - Trang admin kiểm tra và báo xanh/đỏ: tải `https://{root_domain}/app-ads.txt` và so khớp nội dung.
 
 ## 9. Tương thích với bản cũ
 
