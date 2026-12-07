@@ -60,3 +60,20 @@ app.*.map.json
 
 # ai-team-framework:generated - Project-Scoped Safe Autopilot (v1.2.0)
 .ai-team-backup/
+
+# AI tool caches (regenerated locally, not source)
+graphify-out/
+.serena/
+# Machine-specific MCP config (absolute local paths)
+.mcp.json
+
+# Signing keys and secrets — never commit (android/.gitignore also covers android/)
+key.properties
+**/key.properties
+*.jks
+*.keystore
+*.p12
+*.pem
+.env
+.env.*
+**/.claude/settings.local.json
