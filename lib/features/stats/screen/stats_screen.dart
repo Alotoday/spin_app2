@@ -4,7 +4,6 @@ import 'package:lucky_round/dtos/spin_wheel_item_dto.dart';
 import 'package:lucky_round/services/shared_preferences/user_storage.dart';
 import 'package:lucky_round/widgets/custom_container_widget.dart';
 import 'package:lucky_round/widgets/header_widget.dart';
-import 'package:lucky_round/widgets/liquid_glass/liquid_glass_setting.dart';
 
 class SpinStatisticsScreen extends StatefulWidget {
   final List<SpinWheelItemDTO> statistics;

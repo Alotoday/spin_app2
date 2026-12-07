@@ -64,5 +64,8 @@
   "Enter_description": "Enter Description",
   "confirm_watch_ad_1": "Confirm watching a rewarded ad, you will receive",
   "confirm_watch_ad_2": " +1 point ",
-  "confirm_watch_ad_3": "into your account."
+  "confirm_watch_ad_3": "into your account.",
+  "Stats": "Statistics",
+  "Customize": "Customize",
+  "Home": "Home"
 }

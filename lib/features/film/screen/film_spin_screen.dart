@@ -11,7 +11,6 @@ import 'package:lucky_round/features/stats/screen/stats_screen.dart';
 import 'package:lucky_round/features/user_point/repositories/user_point_repository.dart';
 import 'package:lucky_round/services/shared_preferences/user_storage.dart';
 import 'package:lucky_round/widgets/header_widget.dart';
-import 'package:lucky_round/widgets/liquid_glass/liquid_glass_setting.dart';
 
 class FilmSpinWheelScreen extends StatefulWidget {
   const FilmSpinWheelScreen({super.key});

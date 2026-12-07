@@ -8,7 +8,6 @@ import 'package:lucky_round/config/app_defaults.dart';
 import 'package:lucky_round/services/shared_preferences/user_storage.dart';
 import 'package:lucky_round/widgets/custom_container_widget.dart';
 import 'package:lucky_round/widgets/header_widget.dart';
-import 'package:lucky_round/widgets/liquid_glass/liquid_glass_setting.dart';
 
 class CustomizeScreen extends StatefulWidget {
   final List<SpinWheelItemDTO> statistics;
@@ -456,7 +455,7 @@ class _CustomizeScreenState extends State<CustomizeScreen>
                                     height: 50,
                                     alignment: Alignment.center,
                                     child: Text(
-                                      'Add_new'.tr(),
+                                      'add_new'.tr(),
                                       style: const TextStyle(
                                         fontSize: 20,
                                         fontWeight: FontWeight.bold,
