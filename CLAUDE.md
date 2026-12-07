@@ -82,6 +82,8 @@ Trước khi chọn mode/spawn teammate/gọi Graphify, đọc `.ai-team/token-p
 
 > Nguồn xác thực: source code tại `production` @ `f43bf70` + `flutter analyze`/`flutter test` chạy thật ngày 2026-12-07 (Flutter 3.38.9). Báo cáo hiện trạng đầy đủ: `docs/BAO-CAO-HIEN-TRANG-DU-AN-2026-12-07.md`. Backlog: `.ai-team/backlog-bugs.md`, `.ai-team/backlog-features.md`. Lịch sử migration: `.ai-team/reports/gate-4-FINAL-20260729-0300.md`. Cập nhật phần này khi kiến trúc/tính năng/API/storage/quảng cáo thay đổi thật sự — không cập nhật cho sửa lỗi nhỏ.
 
+> **Quyết định mới nhất của Product Owner: `docs/DECISIONS.md` — đọc trước; nếu mâu thuẫn với phần dưới (vd. fallback Ad Unit ID, 1 rewarded/phiên) thì theo DECISIONS.md.**
+
 ## Tổng quan
 
 App vòng quay may mắn nhiều chủ đề (phim, nhạc, game/party; tuỳ chỉnh mục quay; yes/no — chưa truy cập được) kèm điểm: mỗi lần quay tốn điểm, xem quảng cáo AdMob Rewarded để được +1 điểm. Package Android `com.alotoday.luckyround`, version `1.0.1+2`. Tên hiển thị Android "LuckyRound" / iOS "Spin Wheel" (lệch tên, chỉ ghi nhận). **Hiện chỉ phát hành Android; iOS hoãn có chủ đích (quyết định Gate 2).**
