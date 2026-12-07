@@ -1,0 +1,17 @@
+﻿{
+    "schema_version":  1,
+    "refresh_mode":  "checkpoint",
+    "graph_dirty":  true,
+    "dirty_files":  [
+                        ".gitignore",
+                        "lib\\services\\ads\\consent_gateway.dart",
+                        "test\\services\\remote_config\\remote_config_api_real_socket_test.dart",
+                        "test\\qa_temp_real_server_timeout_test.dart",
+                        "test\\features\\app_update\\app_update_gate_test.dart"
+                    ],
+    "last_refresh_started_at":  "2026-07-29T01:33:03.1948586+07:00",
+    "last_refresh_finished_at":  "2026-07-29T01:33:08.9481730+07:00",
+    "last_refresh_status":  "GRAPH_REFRESHED",
+    "last_refresh_reason":  "Refresh thanh cong (extract --code-only (refresh, atomic swap)).",
+    "last_refresh_exit_code":  0
+}

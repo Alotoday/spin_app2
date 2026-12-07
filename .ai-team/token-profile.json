@@ -1,0 +1,15 @@
+﻿{
+    "_comment":  "ai-team-framework:generated - process policy (v1.2.2), KHONG co hook nao chan/thuc thi budget nay. Team Lead/skill ai-team-token-profile tu chiu trach nhiem thuc thi.",
+    "schema_version":  1,
+    "profile":  "balanced",
+    "mode":  "standard",
+    "max_teammates":  2,
+    "max_graph_queries":  6,
+    "initial_file_budget":  16,
+    "max_report_words":  1200,
+    "max_full_test_runs":  1,
+    "max_build_runs":  1,
+    "allow_full_audit":  false,
+    "suppress_progress_messages":  true,
+    "updated_at":  "2026-07-28 17:06:25"
+}
