@@ -8,7 +8,8 @@
 
 ### 7. Chủ đề app: vòng quay quyết định nhiều chủ đề — ĐÃ CHỐT
 - Giữ tên **LuckyRound** và package **`com.alotoday.luckyround`**.
-- **App đã có trên Google Play** → bản làm lại phát hành như **bản cập nhật** (tăng `versionCode`, cùng upload key, chuyển dữ liệu người dùng cũ, staged rollout). Không cần closed test 12 người × 14 ngày.
+- Package đã có trên Google Play → phát hành như **bản cập nhật** (tăng `versionCode`, cùng upload key, staged rollout). Không cần closed test 12 người × 14 ngày.
+- **Bản cũ đã bỏ** (PO, 2026-12-07): không cần tương thích ngược với `POST /api/v1/config` hay API/DB cũ; AdHub cài đè sạch. App chỉ giữ điểm/ngôn ngữ/giao diện nếu máy còn bản cũ.
 - 8 màn + 4 hộp thoại; 5 chủ đề có sẵn (Ăn gì, Xem gì, Chơi gì, Thật hay Thách, Có/Không), nội dung khác nhau theo ngôn ngữ (VI gần gũi Việt Nam, EN kiểu Mỹ); 4 chế độ quay (Bình thường, Loại trừ, Chọn nhiều, Chia đội).
 - Một màn quay dùng chung thay 4 màn trùng lặp; bỏ `liquid_glass`; thiết kế phẳng nhiều màu, bottom nav Trang chủ / Lịch sử / Cài đặt.
 
@@ -33,7 +34,7 @@
 
 | # | Câu hỏi | Đề xuất |
 |---|---|---|
-| Q1 | Bản đang chạy trên Play là version nào, đang lấy cấu hình từ Firebase hay `POST /api/v1/config`? Bản cũ có lưu vòng quay tự tạo không? | Giữ `/api/v1/config` sống tới khi đa số đã cập nhật; chuyển điểm/ngôn ngữ/giao diện |
+| Q1 | ~~Tương thích bản cũ?~~ | **Đã trả lời**: bản cũ bỏ, không tương thích ngược |
 | Q2 | Điểm cho bản cài mới (`initial_points`)? | 10 |
 | Q3 | Quay chủ đề có sẵn có tốn điểm như vòng tự tạo? | Có, mọi vòng như nhau |
 | Q4 | Skin mở bằng rewarded là vĩnh viễn hay 24 giờ? | Vĩnh viễn |

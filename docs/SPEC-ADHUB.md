@@ -242,11 +242,9 @@ Giao diện:
 - Tương tự có `{base_url}/terms/{app_code}` (điều khoản sử dụng ngắn).
 - `app-ads.txt`: admin nhập nội dung (dòng `google.com, pub-XXXXXXXXXXXXXXXX, DIRECT, f08c47fec0942fa0`), AdHub ghi ra `public/app-ads.txt`. **Lưu ý**: AdMob tìm `app-ads.txt` ở gốc của domain "Website nhà phát triển" khai báo trên Play Console (xem câu hỏi mở về domain).
 
-## 9. Tương thích với app đang chạy trên store
+## 9. Tương thích với bản cũ
 
-LuckyRound **đã có trên Google Play**. Các bản cũ đang chạy trên máy người dùng có thể còn gọi API cũ (Firebase hoặc `POST /api/v1/config` trên cùng domain).
-- Trước khi thay code trên `api.huongnguyenads.com`, phải xác định bản đang chạy trên store gọi endpoint nào (xem câu hỏi mở).
-- Nếu bản cũ gọi `/api/v1/config`: **giữ endpoint đó sống** (giữ code cũ ở thư mục riêng, hoặc viết một file PHP tương thích trả đúng schema v1 lấy dữ liệu từ cấu hình đã xuất bản) cho đến khi hầu hết người dùng đã cập nhật (theo dõi trong Play Console). Không được để bản cũ nhận lỗi khiến quảng cáo tắt hoặc app treo.
+**Không cần tương thích ngược** (PO xác nhận 2026-12-07: bản cũ đã bỏ). Không giữ `POST /api/v1/config`, không cần đọc dữ liệu từ API/DB cũ; AdHub có thể cài đè sạch lên `api.huongnguyenads.com`.
 
 ## 10. Bảo mật
 

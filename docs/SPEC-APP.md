@@ -7,7 +7,7 @@
 ## 1. Tổng quan
 
 - Tên: **LuckyRound**, package **`com.alotoday.luckyround`** (giữ nguyên). Flutter, **Android trước**, iOS sau.
-- **App đã có trên Google Play** → đây là **bản cập nhật lớn**: `versionCode` phải lớn hơn bản đang chạy, ký bằng đúng upload key hiện tại, phải chuyển dữ liệu người dùng cũ (mục 11).
+- App dùng lại package đã đăng ký trên Google Play → `versionCode` phải lớn hơn mọi bản đã từng upload, ký bằng đúng upload key hiện tại. Bản cũ và API cũ đã bỏ (PO xác nhận 2026-12-07): **không cần tương thích ngược** với `/api/v1/config`.
 - Ý tưởng: **vòng quay quyết định nhiều chủ đề** — giúp người dùng chọn nhanh "ăn gì, xem gì, chơi gì...", tạo vòng quay riêng, nhiều chế độ quay.
 - Thị trường: Mỹ + Việt Nam. Ngôn ngữ: `en`, `vi`. Độ tuổi: 12+.
 - Doanh thu: chỉ **Rewarded + Interstitial** (App Open có code nhưng mặc định tắt). **Không banner, không native.**
@@ -19,7 +19,7 @@
 - Bỏ UI `liquid_glass` → thiết kế **phẳng, nhiều màu, vui tươi**, hỗ trợ sáng/tối.
 - Điều hướng: **bottom nav 3 tab: Trang chủ / Lịch sử / Cài đặt**. Màn quay, tạo vòng quay, kiếm điểm là màn đẩy (push) lên trên.
 - Giữ và tái sử dụng: `ConsentGateway` (UMP), `AdUnitResolver`, cache cấu hình, `installation_id`, `easy_localization`, `store_launcher`.
-- Bỏ client `POST /api/v1/config` → thay bằng đọc JSON tĩnh schema v2 (mục 9).
+- Xoá hẳn client `POST /api/v1/config` và model schema v1 → thay bằng đọc JSON tĩnh schema v2 (mục 9). Không giữ code tương thích.
 
 ## 3. Danh sách màn hình
 
@@ -204,14 +204,16 @@ Luồng bấm QUAY:
 - Gửi khi `telemetry.enabled` true; lưu hàng đợi cục bộ tối đa 7 ngày; lỗi thì thử lại lần mở sau (≤ 3 lần).
 - Hành vi trước khi có AdHub: hàng đợi bị bỏ sau 7 ngày, không ảnh hưởng app.
 
-## 11. Chuyển dữ liệu người dùng cũ (bản đang có trên store)
+## 11. Chuyển dữ liệu người dùng cũ (nhẹ, phòng trường hợp máy còn bản cũ)
+
+Bản cũ đã bỏ nên không cần chuyển dữ liệu phức tạp. Chỉ làm bước nhỏ dưới đây để máy nào còn cài bản cũ cập nhật lên không bị mất điểm; không chuyển vòng quay tuỳ chỉnh cũ.
+
 
 - Phát hiện người dùng cũ: có key `USER_POINT` (hoặc bất kỳ key cũ nào) trong SharedPreferences và chưa có cờ `migrated_v2`.
 - Giữ nguyên **điểm** cũ (`USER_POINT`), **ngôn ngữ** (`USER_LANGUAGE`), **giao diện** (`USER_THEME`). Không cộng `initial_points` cho họ.
 - Đặt `firstOpenDate` = **ngày hôm qua** (để không bị coi là "ngày đầu"), `onboardingDone = true`.
 - Giữ `installation_id` cũ nếu có (`REMOTE_CONFIG_INSTALLATION_ID`).
 - Xoá cache cấu hình cũ (`REMOTE_CONFIG_*` khác installation id) và key không còn dùng. Đặt `migrated_v2 = true`. Chạy 1 lần, có test.
-- Vòng quay tuỳ chỉnh của bản cũ (nếu bản cũ có lưu): chuyển sang `Wheel` mới (xem câu hỏi mở).
 
 ## 12. Tuân thủ chính sách store
 
