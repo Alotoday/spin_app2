@@ -40,7 +40,7 @@
 | Q4 | ~~Skin vĩnh viễn hay 24 giờ?~~ | **Đã trả lời**: vĩnh viễn |
 | Q5 | ~~Thống kê ẩn danh gửi cho ai?~~ | **Đã trả lời**: mọi người dùng, ghi rõ trong privacy policy và Data safety |
 | Q6 | ~~Website nhà phát triển?~~ | **Đã trả lời**: `https://huongnguyenads.com`, `app-ads.txt` ở gốc domain đó |
-| Q7 | Tên nhà phát triển và email liên hệ ghi trong privacy policy? | Lấy đúng tên + email hiển thị trên Play Console |
+| Q7 | ~~Tên/email cho privacy policy?~~ | **Không cần**: PO đã có trang privacy policy riêng (link gửi sau). AdHub không host privacy policy; `PRIVACY-POLICY-DRAFT.md` chỉ là checklist đối chiếu |
 | Q8 | ~~AdHub repo riêng?~~ | **Đã trả lời**: repo riêng `Alotoday/adhub` (private) |
 
 ## 2026-12-07

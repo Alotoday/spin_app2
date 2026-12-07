@@ -18,7 +18,7 @@ AdHub **không biết gì về nghiệp vụ riêng của từng app** (điểm,
 6. Nháp → xem trước JSON → xuất bản ra file JSON tĩnh; lịch sử + rollback.
 7. Thống kê chung (DAU, cài mới, retention D1/D7, quảng cáo request/show/fail).
 8. Nhật ký thao tác (audit log).
-9. Trang chính sách quyền riêng tư theo từng app và file `app-ads.txt`.
+9. File `app-ads.txt`. (Trang privacy policy **không** làm trong v1: PO đã có trang riêng.)
 
 Ngoài phạm vi v1: nhiều tài khoản admin/phân quyền, A/B test, override theo quốc gia, kéo doanh thu từ AdMob API, push notification.
 
@@ -36,12 +36,12 @@ Mọi thông tin theo từng nơi cài đặt nằm trong **một file cấu hì
 
 | Khoá | Ví dụ | Ghi chú |
 |---|---|---|
-| `base_url` | `https://api.huongnguyenads.com` | Dùng để sinh mọi URL tuyệt đối (link JSON, privacy policy) |
+| `base_url` | `https://api.huongnguyenads.com` | Dùng để sinh mọi URL tuyệt đối (link JSON, endpoint sự kiện) |
 | `db_host`, `db_name`, `db_user`, `db_pass`, `db_prefix` | | `db_prefix` cho phép nhiều bản cài dùng chung 1 DB |
 | `admin_username`, `admin_password_hash` | | Hash bằng `password_hash()`; trình cài đặt sinh sẵn |
 | `app_secret` | chuỗi ngẫu nhiên 32+ byte | Ký session/CSRF, băm installation_id |
 | `timezone` | `Asia/Ho_Chi_Minh` | Múi giờ chốt "ngày" trong thống kê |
-| `site_name`, `contact_email` | | Hiện trong trang privacy policy |
+| `site_name` | | Tên hiển thị trên trang admin |
 | `public_dir` | `public/` | Thư mục chứa JSON tĩnh xuất bản |
 | `app_ads_txt_path`, `root_domain` | `/home/.../public_html/app-ads.txt`, `huongnguyenads.com` | Nơi ghi `app-ads.txt` ở gốc domain website nhà phát triển (mục 8) |
 
@@ -74,7 +74,6 @@ Repo: **repo riêng `Alotoday/adhub`** (private) — đã chốt. Đặc tả n�
 - `config_drafts`: `app_platform_id`, `data` (JSON của toàn bộ cấu hình đang sửa), `updated_at`.
 - `config_versions`: `id`, `app_platform_id`, `version` (số tăng dần), `data` (JSON đã xuất bản), `published_at`, `note`.
 - `kv_settings`: nằm trong `data` của draft (không tách bảng) để xuất bản nguyên khối.
-- `privacy_pages`: `app_id`, `lang` (en/vi), `content_md`, `updated_at`.
 - `audit_log`: `id`, `at`, `ip`, `action`, `target`, `diff` (JSON trước/sau).
 - `login_attempts`: `ip`, `at`, `success`.
 - Thống kê: xem mục 7.
@@ -94,7 +93,7 @@ Một tài khoản admin duy nhất (trong `config.php`).
 
 ### 4.3 Chi tiết một app + nền tảng — các tab
 
-**a) Thông tin**: package/bundle ID, AdMob App ID (tham chiếu, có ghi chú "phải trùng với ID nhúng trong app"), link store, bật/tắt nền tảng.
+**a) Thông tin**: package/bundle ID, link privacy policy (tham chiếu), AdMob App ID (tham chiếu, có ghi chú "phải trùng với ID nhúng trong app"), link store, bật/tắt nền tảng.
 
 **b) Quảng cáo**
 - `master_enabled` (công tắc tổng). Tắt = app không tải bất kỳ quảng cáo nào.
@@ -125,10 +124,10 @@ Một tài khoản admin duy nhất (trong `config.php`).
 - Nút "Xuất bản" (bắt buộc nhập ghi chú ngắn): tạo `config_versions` mới, ghi **file JSON tĩnh** `public/cfg/{app_code}/{platform}.json` theo kiểu ghi file tạm rồi `rename()` (atomic).
 - Lịch sử: danh sách version, xem JSON, nút **Rollback** (= xuất bản lại nội dung version cũ thành version mới).
 
-**g) Thống kê** (mục 7) và **h) Chính sách quyền riêng tư** (mục 8).
+**g) Thống kê** (mục 7).
 
 ### 4.4 Nhật ký thao tác
-- Ghi mọi đăng nhập, thêm/sửa app, xuất bản, rollback, sửa privacy policy. Xem dạng bảng, lọc theo app. Giữ 365 ngày.
+- Ghi mọi đăng nhập, thêm/sửa app, xuất bản, rollback, sửa app-ads.txt. Xem dạng bảng, lọc theo app. Giữ 365 ngày.
 
 ## 5. Hợp đồng JSON cấu hình (schema v2)
 
@@ -238,11 +237,9 @@ Giao diện:
 - Quảng cáo theo định dạng: request, show, fail, **show rate = show/request**, show/DAU.
 - Ghi chú trên trang: "Số liệu ước lượng từ app, không phải báo cáo chính thức của AdMob."
 
-## 8. Privacy policy và app-ads.txt
+## 8. app-ads.txt (và privacy policy)
 
-- Mỗi app có trang công khai: `{base_url}/privacy/{app_code}` (mặc định theo `Accept-Language`, có nút EN/VI, hoặc `?lang=vi`).
-- Nội dung soạn bằng Markdown trong admin, mẫu ban đầu lấy từ `docs/PRIVACY-POLICY-DRAFT.md`; tự thay `{app_name}`, `{contact_email}`, `{updated_date}`.
-- Tương tự có `{base_url}/terms/{app_code}` (điều khoản sử dụng ngắn).
+- **Privacy policy: AdHub không host** (PO đã có trang riêng, 2026-12-07). Tab Thông tin của mỗi app chỉ lưu `privacy_policy_url` để tham chiếu.
 - `app-ads.txt`: admin nhập nội dung (dòng `google.com, pub-XXXXXXXXXXXXXXXX, DIRECT, f08c47fec0942fa0`).
   - AdMob tìm file ở **gốc domain "Website nhà phát triển"** khai báo trên Play Console. Đã chốt website là `https://huongnguyenads.com` → file phải có tại `https://huongnguyenads.com/app-ads.txt` (không phải trên subdomain `api.`).
   - `config.php` có khoá `app_ads_txt_path` (đường dẫn tuyệt đối tới document root của domain gốc trên cùng hosting, vd `/home/user/public_html/app-ads.txt`). Có giá trị → AdHub ghi file vào đó khi lưu. Để trống → AdHub chỉ hiện nội dung + nút tải về để admin tự upload.
@@ -265,7 +262,7 @@ Giao diện:
 
 1. Khung dự án, `config.php`, trình cài đặt, đăng nhập, audit log.
 2. Quản lý app/nền tảng; tab Quảng cáo, Phiên bản, Bảo trì, Key-value; nháp → xem trước → xuất bản JSON; lịch sử/rollback.
-3. Privacy policy, terms, app-ads.txt.
+3. app-ads.txt.
 4. API sự kiện + thống kê.
 5. `docs/INSTALL.md`, thử cài trên hosting thật, trỏ app sang URL thật.
 

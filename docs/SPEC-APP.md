@@ -96,7 +96,7 @@ Hộp thoại: **Hết điểm**, **Cập nhật app** (tuỳ chọn/bắt buộ
 - Dòng chú thích: "Điểm chỉ dùng để quay trong app, không quy đổi thành tiền hay quà."
 
 ### 3.8 Cài đặt
-Ngôn ngữ (EN/VI), Giao diện (Theo hệ thống/Sáng/Tối), Âm thanh, Rung, **Tuỳ chọn quyền riêng tư** (mở lại form UMP, chỉ hiện khi `privacyOptionsRequirementStatus == required`), Chính sách quyền riêng tư, Điều khoản, Đánh giá app (in-app review), Góp ý (mở email), Phiên bản (version name + build).
+Ngôn ngữ (EN/VI), Giao diện (Theo hệ thống/Sáng/Tối), Âm thanh, Rung, **Tuỳ chọn quyền riêng tư** (mở lại form UMP, chỉ hiện khi `privacyOptionsRequirementStatus == required`), Chính sách quyền riêng tư (mở trình duyệt tới **trang có sẵn của PO**; URL đặt trong hằng `PRIVACY_POLICY_URL` ở `lib/config/app_config.dart`, link PO sẽ gửi sau — chưa có thì để TODO, chặn phát hành), Điều khoản (ẩn nếu PO không có trang), Đánh giá app (in-app review), Góp ý (mở email), Phiên bản (version name + build).
 
 ### 3.9 Hộp thoại
 - **Hết điểm**: "Bạn đã hết điểm" + nút **Xem quảng cáo +3** (nếu còn lượt và đã tải) + **Nhận miễn phí hôm nay** (nếu chưa nhận) + **Đóng**. Khi đã hết lượt rewarded hôm nay: nút **"Quay tiếp"** (xem mục 6).

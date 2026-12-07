@@ -1,6 +1,7 @@
-# Bản nháp Chính sách quyền riêng tư (EN + VI)
+# Checklist nội dung Chính sách quyền riêng tư (EN + VI)
 
-> Trạng thái: **nháp**, chưa phải tư vấn pháp lý. Dùng làm mẫu ban đầu cho trang `{base_url}/privacy/{app_code}` trên AdHub (xem `SPEC-ADHUB.md` mục 8).
+> Trạng thái: **chỉ dùng để đối chiếu**, chưa phải tư vấn pháp lý. PO **đã có trang privacy policy riêng** (2026-12-07); AdHub không host trang này.
+> Cách dùng: so trang có sẵn với các mục dưới đây. Trang có sẵn phải nói được ít nhất: (1) không có tài khoản, dữ liệu vòng quay/lịch sử/điểm chỉ lưu trên máy; (2) thống kê ẩn danh gửi về máy chủ cho **mọi người dùng** (mã cài đặt ngẫu nhiên, version, ngôn ngữ, quốc gia theo locale, đếm quảng cáo; lưu chi tiết ≤ 35 ngày); (3) Google AdMob và mã quảng cáo; (4) lựa chọn consent EEA/UK (UMP) và các bang Mỹ, mở lại trong Cài đặt → Tuỳ chọn quyền riêng tư; (5) điểm không quy đổi tiền/quà; (6) không hướng tới trẻ dưới 13; (7) liên hệ. Thiếu mục nào thì bổ sung vào trang có sẵn, có thể lấy câu chữ bên dưới.
 > Biến cần thay: `{app_name}`, `{developer_name}`, `{contact_email}`, `{updated_date}`, `{policy_url}`.
 > Trước khi công bố: đối chiếu với SDK thực tế trong app và với khai báo Data safety trên Play Console.
 
