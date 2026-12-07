@@ -136,11 +136,13 @@ Giá trị mặc định (nhúng trong app, đổi được từ xa qua `setting
 
 | Key | Mặc định | Ý nghĩa |
 |---|---|---|
-| `initial_points` | 10 (đề xuất) | Điểm cho **bản cài mới** |
+| `initial_points` | 10 | Điểm cho **bản cài mới** |
 | `spin_cost` | 1 | Điểm mỗi lượt quay |
 | `daily_free_points` | 5 | Nhận miễn phí mỗi ngày |
 | `reward_points` | 3 | Mỗi rewarded |
 | `free_custom_wheels` | 5 | Số vòng quay tự tạo miễn phí |
+
+Mọi vòng quay (chủ đề có sẵn và tự tạo) đều tốn `spin_cost` như nhau.
 
 Luồng bấm QUAY:
 1. Đủ điểm → trừ `spin_cost`, quay.

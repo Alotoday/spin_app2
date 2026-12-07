@@ -35,8 +35,8 @@
 | # | Câu hỏi | Đề xuất |
 |---|---|---|
 | Q1 | ~~Tương thích bản cũ?~~ | **Đã trả lời**: bản cũ bỏ, không tương thích ngược |
-| Q2 | Điểm cho bản cài mới (`initial_points`)? | 10 |
-| Q3 | Quay chủ đề có sẵn có tốn điểm như vòng tự tạo? | Có, mọi vòng như nhau |
+| Q2 | ~~Điểm cho bản cài mới?~~ | **Đã trả lời**: 10 |
+| Q3 | ~~Chủ đề có sẵn có tốn điểm?~~ | **Đã trả lời**: có, mọi vòng như nhau |
 | Q4 | Skin mở bằng rewarded là vĩnh viễn hay 24 giờ? | Vĩnh viễn |
 | Q5 | Thống kê ẩn danh gửi cho mọi người dùng hay chỉ người đã đồng ý consent? | Gửi cho mọi người (mã ngẫu nhiên, không dùng cho quảng cáo), khai báo rõ trong privacy policy và Data safety |
 | Q6 | "Website nhà phát triển" trên Play Console là gì? `app-ads.txt` phải nằm ở gốc domain đó | Đặt website là `https://huongnguyenads.com` và đặt `app-ads.txt` ở gốc domain đó |
