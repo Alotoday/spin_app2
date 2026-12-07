@@ -27,9 +27,10 @@
 | --- | --- | --- | --- | --- |
 | 2026-12-07 | Project status audit; report at docs/BAO-CAO-HIEN-TRANG-DU-AN-2026-12-07.md | production @ f43bf70 (3 ahead of origin, unpushed) | flutter analyze: 42 issues, 0 error, 6 warning; flutter test: 52/52 pass (Flutter 3.38.9) | Release rewarded ad unit not configured server-side; iOS not configured; CLAUDE.md outdated |
 | 2026-12-07 | Rewrote CLAUDE.md project section, .ai-team/backlog-bugs.md, backlog-features.md to match post-Firebase code | production @ f43bf70 (docs only, uncommitted) | None (docs only; facts checked by grep against lib/) | BUG-M6/M7/M10 not re-verified at runtime |
+| 2026-12-07 | Fixed i18n keys (Stats/Customize/Home, Add_new→add_new) + removed 6 unused imports; .gitignore now ignores graphify-out/, .serena/, .mcp.json, signing secrets; 4 local commits f748b35, ad00605, 4fc0e2b, ae491e1 (repo-local git identity set) | production @ ae491e1, 7 commits ahead of origin, NOT pushed | flutter analyze: 36 issues, 0 error, 0 warning; flutter test: 52/52 pass | Push awaits Owner confirmation |
 
 ## Next session
-- Next task:
+- Next task: after Owner confirms, `git push origin production` (no force); then Owner configures release Rewarded Ad Unit on AdMob/Admin.
 - Safe starting point and blockers:
 - Commands or checks to repeat:
 
