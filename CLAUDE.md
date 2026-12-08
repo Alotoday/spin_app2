@@ -92,11 +92,11 @@ App vòng quay may mắn nhiều chủ đề (phim, nhạc, game/party; tuỳ ch
 
 - Dart SDK `>=3.10.0 <4.0.0`; toolchain đã kiểm chứng: Flutter 3.38.9 / Dart 3.10.8. Trên máy dev hiện tại SDK nằm ở `D:\Dev\sdk\flutter\versions\3.38.9\bin` (chưa có trong PATH); `flutter pub get` cần bật Windows Developer Mode.
 - **Không còn Firebase** (đã gỡ ở commit `5cebb0d`). Không còn `google-services.json`, `cloud_firestore`.
-- **Remote config qua REST API riêng:** `POST https://api.huongnguyenads.com/api/v1/config` (`lib/config/app_config.dart`, client `dio`). Spec: `docs/openapi.yaml`, `docs/ADMOB_REMOTE_CONFIG_API_FLUTTER.md`. Module `lib/services/remote_config/`: API client, parse/validate model, cache last-known-good (SharedPreferences), `installation_id` (UUID v4). Endpoint `events/batch` khai báo nhưng chưa dùng; `cooldown_sec`/`daily_cap`/`session_cap` được parse nhưng chưa áp dụng.
+- **Cấu hình từ xa = AdHub schema v2** (thay API `/api/v1/config` cũ, đã bỏ): `GET {API_BASE_URL}/cfg/{APP_CODE}/{platform}.json`, file tĩnh, có ETag/304. `API_BASE_URL`/`APP_CODE` chỉ khai báo ở `lib/config/app_config.dart` (đổi bằng `--dart-define`, mặc định `https://api.huongnguyenads.com`). Module `lib/remote/`: client, model + mặc định từng khoá, cache last-known-good. Ưu tiên: từ xa hợp lệ → cache → mặc định nhúng. Đặc tả: `docs/SPEC-ADHUB.md` mục 5–6, `docs/SPEC-APP.md` mục 9–10.
 - **Giá trị mặc định cục bộ** (`lib/config/app_defaults.dart`): điểm khởi tạo 3 (chỉ cho cài đặt mới), màu chủ đạo, ngôn ngữ (đã lưu → thiết bị → `vi`), theme. API **không** cung cấp các giá trị này.
 - **Khởi động không chờ mạng:** `runApp()` trước, `_bootstrapRemoteServices()` chạy nền (`lib/main.dart`).
 - **Quảng cáo** (`lib/services/ads/`): `google_mobile_ads` 9.0.0 dùng **Next-Gen SDK** — mọi lệnh run/build phải có `--dart-define USE_NEXT_GEN_SDK=true`, thiếu cờ sẽ âm thầm rơi về SDK legacy (xem `docs/BUILD.md`).
-  - `RewardedAdSession`: preload 1 lần, show 1 lần **mỗi phiên process**; không retry/reload/timer. Thưởng chỉ cộng trong `onUserEarnedReward`.
+  - Rewarded xem **nhiều lần** có giới hạn (`caps.rewarded.max_per_day`); interstitial theo cap sau khi đóng kết quả quay; App Open có code nhưng mặc định tắt (DECISIONS mục 4, 8; SPEC-APP mục 7). Thưởng chỉ cộng trong `onUserEarnedReward`.
   - `AdUnitResolver`: debug dùng Google Sample ID; release chặn Sample ID, chỉ nhận publisher `8286460050735630`.
   - `ConsentGateway`: UMP consent (memoized; debug ép địa lý EEA).
 - **App Update** (`lib/features/app_update/`): `AppUpdateGate` bọc toàn app, theo `app_update.decision` (`off/none/optional/force`) từ server; client không tự so version.
@@ -120,13 +120,12 @@ App vòng quay may mắn nhiều chủ đề (phim, nhạc, game/party; tuỳ ch
 ## Rủi ro / hạn chế đang mở (đầy đủ tại `.ai-team/backlog-bugs.md`)
 
 - iOS chưa chạy được: `Info.plist` thiếu `GADApplicationIdentifier`, SKAdNetwork, ATT → GMA SDK crash khi init.
-- Chính sách 1 quảng cáo thưởng/phiên: người dùng hết điểm sau khi đã xem quảng cáo sẽ kẹt tới khi tắt hẳn app (thiết kế đã duyệt Gate 2, có tác động sản phẩm).
 - `build.gradle.kts` đọc `android/key.properties` vô điều kiện → máy/CI thiếu file fail cả debug build.
 - Tuỳ chỉnh vòng quay và thống kê không persist; `YesNoSpinWheelScreen` không có route.
 
 ## Khi làm việc trên dự án này
 
-- Trước khi sửa luồng quảng cáo/điểm: đọc `lib/services/ads/rewarded_ad_session.dart`, `lib/widgets/button_ads_widget.dart` và test trong `test/services/ads/`. Mô hình one-load/one-show, không retry là **quyết định chính sách có chủ đích**, không phải bug — muốn đổi phải có Product Owner duyệt.
-- Không hardcode Ad Unit ID production làm fallback; ID chỉ đến từ API (release) hoặc Google Sample (debug).
+- Trước khi sửa luồng quảng cáo/điểm: đọc `docs/DECISIONS.md` và `docs/SPEC-APP.md` mục 6–7. Người dùng không bao giờ bị kẹt không quay được (hết điểm + hết lượt rewarded → vẫn quay).
+- Ad Unit ID: **debug luôn dùng ID test của Google**; release lấy ID thật từ `config/app_release.json` (Owner điền; build release báo lỗi nếu thiếu Rewarded/Interstitial). Remote chỉ được ghi đè `unit_id` khi **cùng publisher** với ID nhúng; server lỗi/thiếu cấu hình không bao giờ tắt quảng cáo — chỉ `enabled:false`/`master_enabled:false` mới tắt (DECISIONS mục 2, 9).
 - Luôn build/run với `--dart-define USE_NEXT_GEN_SDK=true`; không dùng nút Build APK/Bundle của Android Studio cho artifact phát hành.
 - Chạy `flutter test` sau mọi thay đổi trong `lib/services/` hoặc `lib/features/app_update/`; với thay đổi UI màn hình quay chưa có test, cần kiểm tra thủ công trên emulator.
