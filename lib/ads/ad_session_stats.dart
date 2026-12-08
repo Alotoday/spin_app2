@@ -13,6 +13,22 @@ class AdSessionStats {
   int shows(AdFormat f) => _c[f]![1];
   int fails(AdFormat f) => _c[f]![2];
 
+  final Map<AdFormat, List<int>> _taken = {for (final f in AdFormat.values) f: [0, 0, 0]};
+
+  /// Counts added since the previous call (for telemetry segments, so nothing
+  /// is ever reported twice).
+  Map<String, Map<String, int>> takeDelta() {
+    Map<String, int> delta(AdFormat f) {
+      final now = _c[f]!;
+      final before = _taken[f]!;
+      final d = {'req': now[0] - before[0], 'show': now[1] - before[1], 'fail': now[2] - before[2]};
+      _taken[f] = [...now];
+      return d;
+    }
+
+    return {'rewarded': delta(AdFormat.rewarded), 'interstitial': delta(AdFormat.interstitial), 'app_open': delta(AdFormat.appOpen)};
+  }
+
   Map<String, Map<String, int>> toJson() => {
         'rewarded': _fmt(AdFormat.rewarded),
         'interstitial': _fmt(AdFormat.interstitial),

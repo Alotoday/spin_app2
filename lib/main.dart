@@ -42,7 +42,14 @@ Future<void> main() async {
     child: const LuckyRoundApp(),
   ));
 
-  // Remote config never blocks startup (4 s timeout inside the client).
-  unawaited(services.config.refresh());
-  AppLifecycleListener(onResume: () => unawaited(services.config.refresh()));
+  // Remote config never blocks startup (4 s timeout inside the client). Then
+  // send telemetry queued by previous sessions.
+  unawaited(services.config.refresh().whenComplete(services.sendTelemetry));
+  String appLang() => services.settings.language ?? lang;
+  AppLifecycleListener(
+    onResume: () => unawaited(services.config.refresh()),
+    onPause: () => unawaited(services
+        .recordTelemetrySegment(lang: appLang(), countryCode: PlatformDispatcher.instance.locale.countryCode)
+        .then((_) => services.sendTelemetry())),
+  );
 }
