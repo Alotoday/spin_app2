@@ -80,52 +80,46 @@ Trước khi chọn mode/spawn teammate/gọi Graphify, đọc `.ai-team/token-p
 <!-- project-doc:authoritative — viết lại 2026-12-07 sau khi đối chiếu source hiện tại (HEAD f43bf70) + chạy thật flutter analyze/test. Bản Gate 1 (2026-07-28) mô tả Firebase/Firestore đã lỗi thời. -->
 # Tài liệu dự án — spin_app2 (lucky_round)
 
-> Nguồn xác thực: source code tại `production` @ `f43bf70` + `flutter analyze`/`flutter test` chạy thật ngày 2026-12-07 (Flutter 3.38.9). Báo cáo hiện trạng đầy đủ: `docs/BAO-CAO-HIEN-TRANG-DU-AN-2026-12-07.md`. Backlog: `.ai-team/backlog-bugs.md`, `.ai-team/backlog-features.md`. Lịch sử migration: `.ai-team/reports/gate-4-FINAL-20260729-0300.md`. Cập nhật phần này khi kiến trúc/tính năng/API/storage/quảng cáo thay đổi thật sự — không cập nhật cho sửa lỗi nhỏ.
+> Nguồn xác thực: code tại `production` @ `ea567f7` (bản 2.0.0+10, Phase 1–5) + analyze/test/E2E chạy thật ngày 2026-12-08 (Flutter 3.38.9). Đặc tả: `docs/SPEC-APP.md`, `docs/SPEC-ADHUB.md`. Build/phát hành: `docs/BUILD.md`. Nhật ký: `docs/AI-HANDOFF.md`. Cập nhật phần này khi kiến trúc/tính năng/API/storage/quảng cáo thay đổi thật sự.
 
-> **Quyết định mới nhất của Product Owner: `docs/DECISIONS.md` — đọc trước; nếu mâu thuẫn với phần dưới (vd. fallback Ad Unit ID, 1 rewarded/phiên) thì theo DECISIONS.md.**
+> **Quyết định mới nhất của Product Owner: `docs/DECISIONS.md` — đọc trước; mâu thuẫn thì theo DECISIONS.md.**
 
 ## Tổng quan
 
-App vòng quay may mắn nhiều chủ đề (phim, nhạc, game/party; tuỳ chỉnh mục quay; yes/no — chưa truy cập được) kèm điểm: mỗi lần quay tốn điểm, xem quảng cáo AdMob Rewarded để được +1 điểm. Package Android `com.alotoday.luckyround`, version `1.0.1+2`. Tên hiển thị Android "LuckyRound" / iOS "Spin Wheel" (lệch tên, chỉ ghi nhận). **Hiện chỉ phát hành Android; iOS hoãn có chủ đích (quyết định Gate 2).**
+App vòng quay quyết định (VI/EN): 5 chủ đề có sẵn (Ăn gì, Xem gì, Chơi gì, Thật hay Thách, Có/Không), vòng quay tự tạo (5 slot miễn phí, mua thêm bằng rewarded), 4 chế độ (thường, loại trừ, chọn nhiều, chia đội), lịch sử + thống kê, chia sẻ ảnh kết quả, 8 skin (3 miễn phí). Kinh tế điểm: mỗi lượt tốn điểm, quà hằng ngày, xem Rewarded để nhận điểm; hết điểm + hết lượt quảng cáo vẫn quay được. Package `com.alotoday.luckyround`, version `2.0.0+10` (bản Play cũ 1.0.1+2). Chỉ phát hành Android; iOS hoãn.
 
-## Công nghệ & kiến trúc
+## Kiến trúc (lib/)
 
-- Dart SDK `>=3.10.0 <4.0.0`; toolchain đã kiểm chứng: Flutter 3.38.9 / Dart 3.10.8. Trên máy dev hiện tại SDK nằm ở `D:\Dev\sdk\flutter\versions\3.38.9\bin` (chưa có trong PATH); `flutter pub get` cần bật Windows Developer Mode.
-- **Không còn Firebase** (đã gỡ ở commit `5cebb0d`). Không còn `google-services.json`, `cloud_firestore`.
-- **Cấu hình từ xa = AdHub schema v2** (thay API `/api/v1/config` cũ, đã bỏ): `GET {API_BASE_URL}/cfg/{APP_CODE}/{platform}.json`, file tĩnh, có ETag/304. `API_BASE_URL`/`APP_CODE` chỉ khai báo ở `lib/config/app_config.dart` (đổi bằng `--dart-define`, mặc định `https://api.huongnguyenads.com`). Module `lib/remote/`: client, model + mặc định từng khoá, cache last-known-good. Ưu tiên: từ xa hợp lệ → cache → mặc định nhúng. Đặc tả: `docs/SPEC-ADHUB.md` mục 5–6, `docs/SPEC-APP.md` mục 9–10.
-- **Giá trị mặc định cục bộ** (`lib/config/app_defaults.dart`): điểm khởi tạo 3 (chỉ cho cài đặt mới), màu chủ đạo, ngôn ngữ (đã lưu → thiết bị → `vi`), theme. API **không** cung cấp các giá trị này.
-- **Khởi động không chờ mạng:** `runApp()` trước, `_bootstrapRemoteServices()` chạy nền (`lib/main.dart`).
-- **Quảng cáo** (`lib/services/ads/`): `google_mobile_ads` 9.0.0 dùng **Next-Gen SDK** — mọi lệnh run/build phải có `--dart-define USE_NEXT_GEN_SDK=true`, thiếu cờ sẽ âm thầm rơi về SDK legacy (xem `docs/BUILD.md`).
-  - Rewarded xem **nhiều lần** có giới hạn (`caps.rewarded.max_per_day`); interstitial theo cap sau khi đóng kết quả quay; App Open có code nhưng mặc định tắt (DECISIONS mục 4, 8; SPEC-APP mục 7). Thưởng chỉ cộng trong `onUserEarnedReward`.
-  - `AdUnitResolver`: debug dùng Google Sample ID; release chặn Sample ID, chỉ nhận publisher `8286460050735630`.
-  - `ConsentGateway`: UMP consent (memoized; debug ép địa lý EEA).
-- **App Update** (`lib/features/app_update/`): `AppUpdateGate` bọc toàn app, theo `app_update.decision` (`off/none/optional/force`) từ server; client không tự so version.
-- State: `ValueNotifier`/`setState` + singleton thủ công; điều hướng `Navigator.push(MaterialPageRoute(...))`, không named route.
-- Android: minSdk 24 / targetSdk 36 / compileSdk 36, AGP 8.10 / Gradle 8.11.1 / JDK 17 / NDK 28. AdMob App ID `ca-app-pub-8286460050735630~1889653319`. Build release chuẩn: `tool/build_android_release.ps1`.
+- `config/`: `app_config.dart` (`API_BASE_URL` mặc định `https://api.huongnguyenads.com`, `APP_CODE` — đổi bằng `--dart-define`), `release_config.dart` đọc `config/app_release.json` (ad unit release, privacy URL, email hỗ trợ).
+- `remote/`: AdHub schema v2 `GET {base}/cfg/luckyround/android.json`, ETag/304, cache `rc2_*`, theo `ttl_sec`; ưu tiên từ xa hợp lệ → cache → mặc định từng khoá.
+- `features/update/`: `AppGate` — bảo trì, bắt buộc cập nhật (ưu tiên hơn bảo trì), cập nhật tuỳ chọn (1 lần/phiên, "Để sau" hoãn 3 ngày).
+- `ads/`: `AdManager` (rewarded/interstitial/app-open theo cap), `ConsentGateway` (UMP), `AdUnitResolver` (debug = ID test Google; release = ID nhúng, remote chỉ ghi đè khi cùng publisher `8286460050735630`).
+- `economy/`: điểm (key cũ `USER_POINT`), quà ngày, `decideSpin`.
+- `data/`: model, store JSON trên SharedPreferences, `migration.dart` (nâng cấp từ 1.0.1 giữ điểm/ngôn ngữ/theme/installation id).
+- `telemetry/`: tóm tắt phiên ẩn danh → `POST {base}/api/v2/events` (hàng đợi, gộp, retry).
+- `features/*`: splash, onboarding, home, spin, editor, earn, history, settings, share.
+- Android: minSdk 24 / targetSdk 36, AGP 8.10, JDK 17. Debug cho phép http tới 127.0.0.1/10.0.2.2 (chỉ debug). Gradle `verifyReleaseConfig` chặn build release khi `config/app_release.json` thiếu/sai; `verifyReleaseSigning` chặn khi thiếu `key.properties`.
 
-## Trạng thái kiểm chứng (chạy thật 2026-12-07)
+## Trạng thái kiểm chứng (2026-12-08)
 
-| Lệnh | Kết quả |
+| Kiểm tra | Kết quả |
 |---|---|
-| `flutter analyze` | 42 issue: 0 error, 6 warning (`unused_import`), 36 info (24 `deprecated_member_use`) |
-| `flutter test` | **52/52 PASS** — remote config, ads resolver/session, app update gate. Chưa có test cho màn hình quay/customize/stats/point. |
-| Build release | Không build lại hôm nay. APK/AAB release có sẵn từ 2026-07-29 trong `build/app/outputs/` (đã ký, kiểm 16KB page-size — xem báo cáo Gate 4). |
+| `flutter analyze` | No issues found |
+| `flutter test` | 95/95 PASS |
+| Integration test `integration_test/screens_test.dart` trên emulator API 36 + AdHub XAMPP | PASS, 25 ảnh màn hình |
+| AdHub thật (local): bảo trì, bắt buộc cập nhật, cập nhật tuỳ chọn, telemetry | Đạt (DAU/installs tăng trên admin) |
+| Nâng cấp tại chỗ 1.0.1+2 → 2.0.0+10 (cùng chứng chỉ ký) | Giữ điểm/ngôn ngữ/theme, bỏ qua onboarding |
+| Build release thử (ID test, `--android-project-arg=allowTestAdUnits=true`) | AAB 49.8 MB, APK 58.3 MB — **không được upload** |
 
-## Việc đang chặn phát hành (cần Product Owner)
+## Việc Owner phải làm trước khi phát hành
 
-1. **Rewarded Ad Unit cho release chưa cấu hình** trên Admin/AdMob (`luckyround`/`android`) — API release trả `ads.units: []` (ghi nhận Gate 4, 2026-07-29), app hiển thị "Quảng cáo không khả dụng".
-2. 3 commit local trên `production` chưa push (`origin/production` vẫn ở `59c7235`); APK/AAB chưa upload Play Console.
-3. Nhiều file framework/tài liệu chưa commit (`.ai-team/`, `.claude/`, `CLAUDE.md`, `docs/*`, `graphify-out/`, `.serena/`...) — chờ quyết định commit hay gitignore.
-
-## Rủi ro / hạn chế đang mở (đầy đủ tại `.ai-team/backlog-bugs.md`)
-
-- iOS chưa chạy được: `Info.plist` thiếu `GADApplicationIdentifier`, SKAdNetwork, ATT → GMA SDK crash khi init.
-- `build.gradle.kts` đọc `android/key.properties` vô điều kiện → máy/CI thiếu file fail cả debug build.
-- Tuỳ chỉnh vòng quay và thống kê không persist; `YesNoSpinWheelScreen` không có route.
+1. Điền `config/app_release.json`: ad unit Rewarded + Interstitial thật (publisher 8286460050735630), `privacy_policy_url` (https).
+2. Upload AdHub lên hosting theo hướng dẫn của repo adhub, tạo app `luckyround`/android, publish cấu hình.
+3. Build `tool/build_android_release.ps1`, upload AAB lên Play (versionCode 10 phải lớn hơn bản đang chạy).
 
 ## Khi làm việc trên dự án này
 
-- Trước khi sửa luồng quảng cáo/điểm: đọc `docs/DECISIONS.md` và `docs/SPEC-APP.md` mục 6–7. Người dùng không bao giờ bị kẹt không quay được (hết điểm + hết lượt rewarded → vẫn quay).
-- Ad Unit ID: **debug luôn dùng ID test của Google**; release lấy ID thật từ `config/app_release.json` (Owner điền; build release báo lỗi nếu thiếu Rewarded/Interstitial). Remote chỉ được ghi đè `unit_id` khi **cùng publisher** với ID nhúng; server lỗi/thiếu cấu hình không bao giờ tắt quảng cáo — chỉ `enabled:false`/`master_enabled:false` mới tắt (DECISIONS mục 2, 9).
-- Luôn build/run với `--dart-define USE_NEXT_GEN_SDK=true`; không dùng nút Build APK/Bundle của Android Studio cho artifact phát hành.
-- Chạy `flutter test` sau mọi thay đổi trong `lib/services/` hoặc `lib/features/app_update/`; với thay đổi UI màn hình quay chưa có test, cần kiểm tra thủ công trên emulator.
+- Luôn build/run với `--dart-define USE_NEXT_GEN_SDK=true`; không dùng nút Build của Android Studio cho artifact phát hành.
+- Server lỗi/thiếu cấu hình không bao giờ tắt quảng cáo; chỉ `enabled:false`/`master_enabled:false` mới tắt (DECISIONS mục 2, 9).
+- Chạy `flutter test` sau mọi thay đổi; thay đổi UI → chạy lại integration test trên emulator (`docs/BUILD.md`, emulator dùng `-gpu host`, headless/swiftshader bị crash).
+- Test thủ công AdHub local: `tool/e2e/adhub_admin.php` (nhớ chờ quá `ttl_sec` trước khi mở lại app).

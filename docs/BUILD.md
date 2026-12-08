@@ -155,3 +155,19 @@ powershell -File tool\build_android_release.ps1 -ApiBaseUrl https://api.example.
 Thử với AdHub chạy trên XAMPP của máy dev: bản **debug** cho phép HTTP tới `127.0.0.1`,
 `localhost`, `10.0.2.2` (`android/app/src/debug/res/xml/network_security_config.xml`),
 dùng `adb reverse tcp:8090 tcp:8090` để emulator gọi được XAMPP. Bản release chỉ HTTPS.
+
+## 9. Kiểm thử end-to-end trên emulator
+
+```bash
+# Emulator: dùng GPU thật; chế độ headless/swiftshader bị crash (segfault) trên máy này
+emulator -avd LuckyRound_API36 -port 5580 -no-boot-anim -no-snapshot -gpu host
+adb -s emulator-5580 reverse tcp:8090 tcp:8090      # app debug gọi AdHub local qua 127.0.0.1
+adb -s emulator-5580 shell pm clear com.alotoday.luckyround
+SCREENSHOT_DIR=D:/path/to/shots flutter drive --driver=test_driver/integration_test.dart \
+  --target=integration_test/screens_test.dart -d emulator-5580 \
+  --dart-define USE_NEXT_GEN_SDK=true --dart-define API_BASE_URL=http://127.0.0.1:8090/adhub-r5
+```
+
+Đổi cấu hình AdHub từ dòng lệnh: `php tool/e2e/adhub_admin.php --base=URL --cred=FILE
+<settings|maintenance|version|ads|stats|show>` (file cred nằm ngoài repo). App chỉ tải lại
+cấu hình khi đã quá `ttl_sec`, nên chờ quá TTL trước khi mở lại app.
