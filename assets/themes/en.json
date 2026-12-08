@@ -1,0 +1,398 @@
+{
+ "themes": [
+  {
+   "key": "eat",
+   "icon": "restaurant",
+   "color": "#FF7043",
+   "title": "What to eat?",
+   "subtitle": "No more \"I don't know, you pick\"",
+   "wheels": [
+    {
+     "key": "eat",
+     "name": "What to eat?",
+     "items": [
+      {
+       "id": "pizza",
+       "label": "Pizza"
+      },
+      {
+       "id": "burger",
+       "label": "Burger"
+      },
+      {
+       "id": "tacos",
+       "label": "Tacos"
+      },
+      {
+       "id": "sushi",
+       "label": "Sushi"
+      },
+      {
+       "id": "fried_chicken",
+       "label": "Fried chicken"
+      },
+      {
+       "id": "salad",
+       "label": "Salad"
+      },
+      {
+       "id": "bbq",
+       "label": "BBQ"
+      },
+      {
+       "id": "pasta",
+       "label": "Pasta"
+      },
+      {
+       "id": "ramen",
+       "label": "Ramen"
+      },
+      {
+       "id": "sandwich",
+       "label": "Sandwich"
+      },
+      {
+       "id": "chinese_takeout",
+       "label": "Chinese takeout"
+      },
+      {
+       "id": "steak",
+       "label": "Steak"
+      },
+      {
+       "id": "hot_dogs",
+       "label": "Hot dogs"
+      },
+      {
+       "id": "mac_cheese",
+       "label": "Mac & cheese"
+      },
+      {
+       "id": "burrito",
+       "label": "Burrito"
+      },
+      {
+       "id": "pancakes",
+       "label": "Pancakes"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "watch",
+   "icon": "movie",
+   "color": "#5C6BC0",
+   "title": "What to watch?",
+   "subtitle": "Pick tonight's genre",
+   "wheels": [
+    {
+     "key": "watch",
+     "name": "What to watch?",
+     "items": [
+      {
+       "id": "action_movie",
+       "label": "Action movie"
+      },
+      {
+       "id": "comedy",
+       "label": "Comedy"
+      },
+      {
+       "id": "horror",
+       "label": "Horror"
+      },
+      {
+       "id": "rom_com",
+       "label": "Rom-com"
+      },
+      {
+       "id": "animated_movie",
+       "label": "Animated movie"
+      },
+      {
+       "id": "sci_fi",
+       "label": "Sci-fi"
+      },
+      {
+       "id": "superhero_movie",
+       "label": "Superhero movie"
+      },
+      {
+       "id": "documentary",
+       "label": "Documentary"
+      },
+      {
+       "id": "true_crime_series",
+       "label": "True crime series"
+      },
+      {
+       "id": "sitcom_rerun",
+       "label": "Sitcom rerun"
+      },
+      {
+       "id": "reality_show",
+       "label": "Reality show"
+      },
+      {
+       "id": "mystery_thriller",
+       "label": "Mystery thriller"
+      },
+      {
+       "id": "classic_movie",
+       "label": "Classic movie"
+      },
+      {
+       "id": "anime",
+       "label": "Anime"
+      },
+      {
+       "id": "stand_up_special",
+       "label": "Stand-up special"
+      },
+      {
+       "id": "nature_documentary",
+       "label": "Nature documentary"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "play",
+   "icon": "sports_esports",
+   "color": "#26A69A",
+   "title": "What to play?",
+   "subtitle": "Plans for the weekend",
+   "wheels": [
+    {
+     "key": "play",
+     "name": "What to play?",
+     "items": [
+      {
+       "id": "basketball",
+       "label": "Basketball"
+      },
+      {
+       "id": "board_game_night",
+       "label": "Board game night"
+      },
+      {
+       "id": "bowling",
+       "label": "Bowling"
+      },
+      {
+       "id": "mini_golf",
+       "label": "Mini golf"
+      },
+      {
+       "id": "video_games",
+       "label": "Video games"
+      },
+      {
+       "id": "frisbee_in_the_park",
+       "label": "Frisbee in the park"
+      },
+      {
+       "id": "bike_ride",
+       "label": "Bike ride"
+      },
+      {
+       "id": "movie_night",
+       "label": "Movie night"
+      },
+      {
+       "id": "karaoke",
+       "label": "Karaoke"
+      },
+      {
+       "id": "card_games",
+       "label": "Card games"
+      },
+      {
+       "id": "trivia_night",
+       "label": "Trivia night"
+      },
+      {
+       "id": "hiking",
+       "label": "Hiking"
+      },
+      {
+       "id": "cook_something_new",
+       "label": "Cook something new"
+      },
+      {
+       "id": "picnic",
+       "label": "Picnic"
+      },
+      {
+       "id": "arcade",
+       "label": "Arcade"
+      },
+      {
+       "id": "swimming",
+       "label": "Swimming"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "truth_dare",
+   "icon": "theater_comedy",
+   "color": "#EC407A",
+   "title": "Truth or Dare",
+   "subtitle": "A party game for friends",
+   "wheels": [
+    {
+     "key": "truth",
+     "name": "Truth",
+     "items": [
+      {
+       "id": "what_s_the_weirdest_food_you_act",
+       "label": "What's the weirdest food you actually like?"
+      },
+      {
+       "id": "what_s_your_most_used_emoji",
+       "label": "What's your most-used emoji?"
+      },
+      {
+       "id": "if_you_could_have_any_superpower",
+       "label": "If you could have any superpower, what would it be?"
+      },
+      {
+       "id": "what_s_the_most_embarrassing_son",
+       "label": "What's the most embarrassing song on your playlist?"
+      },
+      {
+       "id": "have_you_ever_pretended_to_like_",
+       "label": "Have you ever pretended to like a gift?"
+      },
+      {
+       "id": "what_s_your_silliest_fear",
+       "label": "What's your silliest fear?"
+      },
+      {
+       "id": "what_was_your_dream_job_as_a_kid",
+       "label": "What was your dream job as a kid?"
+      },
+      {
+       "id": "what_was_the_funniest_thing_that",
+       "label": "What was the funniest thing that happened to you at school?"
+      },
+      {
+       "id": "who_do_you_text_the_most",
+       "label": "Who do you text the most?"
+      },
+      {
+       "id": "what_s_a_habit_you_re_trying_to_",
+       "label": "What's a habit you're trying to break?"
+      },
+      {
+       "id": "which_cartoon_character_would_yo",
+       "label": "Which cartoon character would you swap lives with?"
+      },
+      {
+       "id": "what_s_the_best_compliment_you_v",
+       "label": "What's the best compliment you've ever received?"
+      },
+      {
+       "id": "what_s_your_go_to_karaoke_song",
+       "label": "What's your go-to karaoke song?"
+      },
+      {
+       "id": "which_app_do_you_open_first_ever",
+       "label": "Which app do you open first every morning?"
+      }
+     ]
+    },
+    {
+     "key": "dare",
+     "name": "Dare",
+     "items": [
+      {
+       "id": "sing_the_chorus_of_your_favorite",
+       "label": "Sing the chorus of your favorite song"
+      },
+      {
+       "id": "dance_for_15_seconds_with_no_mus",
+       "label": "Dance for 15 seconds with no music"
+      },
+      {
+       "id": "say_a_tongue_twister_three_times",
+       "label": "Say a tongue twister three times fast"
+      },
+      {
+       "id": "talk_like_a_pirate_until_your_ne",
+       "label": "Talk like a pirate until your next turn"
+      },
+      {
+       "id": "tell_your_best_joke",
+       "label": "Tell your best joke"
+      },
+      {
+       "id": "do_a_friendly_impression_of_some",
+       "label": "Do a friendly impression of someone in the group"
+      },
+      {
+       "id": "give_everyone_a_sincere_complime",
+       "label": "Give everyone a sincere compliment"
+      },
+      {
+       "id": "draw_the_person_on_your_right_in",
+       "label": "Draw the person on your right in 30 seconds"
+      },
+      {
+       "id": "balance_on_one_foot_for_20_secon",
+       "label": "Balance on one foot for 20 seconds"
+      },
+      {
+       "id": "act_out_an_animal_for_others_to_",
+       "label": "Act out an animal for others to guess"
+      },
+      {
+       "id": "say_the_alphabet_backwards",
+       "label": "Say the alphabet backwards"
+      },
+      {
+       "id": "keep_a_straight_face_for_15_seco",
+       "label": "Don't laugh for 15 seconds while others try"
+      },
+      {
+       "id": "speak_in_a_robot_voice_until_you",
+       "label": "Speak in a robot voice until your next turn"
+      },
+      {
+       "id": "make_up_a_4_line_poem_about_pizz",
+       "label": "Make up a 4-line poem about pizza"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "yes_no",
+   "icon": "thumbs_up_down",
+   "color": "#FFA726",
+   "title": "Yes/No",
+   "subtitle": "Let the wheel decide",
+   "normalOnly": true,
+   "wheels": [
+    {
+     "key": "yes_no",
+     "name": "Yes/No",
+     "items": [
+      {
+       "id": "yes",
+       "label": "Yes"
+      },
+      {
+       "id": "no",
+       "label": "No"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

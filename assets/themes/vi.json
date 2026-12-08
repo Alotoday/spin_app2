@@ -1,0 +1,398 @@
+{
+ "themes": [
+  {
+   "key": "eat",
+   "icon": "restaurant",
+   "color": "#FF7043",
+   "title": "Ăn gì?",
+   "subtitle": "Hết đau đầu chọn món",
+   "wheels": [
+    {
+     "key": "eat",
+     "name": "Ăn gì?",
+     "items": [
+      {
+       "id": "pho",
+       "label": "Phở"
+      },
+      {
+       "id": "bun_bo_hue",
+       "label": "Bún bò Huế"
+      },
+      {
+       "id": "com_tam",
+       "label": "Cơm tấm"
+      },
+      {
+       "id": "banh_mi",
+       "label": "Bánh mì"
+      },
+      {
+       "id": "lau",
+       "label": "Lẩu"
+      },
+      {
+       "id": "goi_cuon",
+       "label": "Gỏi cuốn"
+      },
+      {
+       "id": "bun_cha",
+       "label": "Bún chả"
+      },
+      {
+       "id": "hu_tieu",
+       "label": "Hủ tiếu"
+      },
+      {
+       "id": "com_ga",
+       "label": "Cơm gà"
+      },
+      {
+       "id": "mi_quang",
+       "label": "Mì Quảng"
+      },
+      {
+       "id": "banh_xeo",
+       "label": "Bánh xèo"
+      },
+      {
+       "id": "bun_rieu",
+       "label": "Bún riêu"
+      },
+      {
+       "id": "xoi",
+       "label": "Xôi"
+      },
+      {
+       "id": "banh_cuon",
+       "label": "Bánh cuốn"
+      },
+      {
+       "id": "chao",
+       "label": "Cháo"
+      },
+      {
+       "id": "pizza",
+       "label": "Pizza"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "watch",
+   "icon": "movie",
+   "color": "#5C6BC0",
+   "title": "Xem gì?",
+   "subtitle": "Tối nay xem thể loại nào",
+   "wheels": [
+    {
+     "key": "watch",
+     "name": "Xem gì?",
+     "items": [
+      {
+       "id": "phim_hanh_ong",
+       "label": "Phim hành động"
+      },
+      {
+       "id": "phim_hai",
+       "label": "Phim hài"
+      },
+      {
+       "id": "phim_kinh_di",
+       "label": "Phim kinh dị"
+      },
+      {
+       "id": "phim_tinh_cam",
+       "label": "Phim tình cảm"
+      },
+      {
+       "id": "phim_hoat_hinh",
+       "label": "Phim hoạt hình"
+      },
+      {
+       "id": "phim_han",
+       "label": "Phim Hàn"
+      },
+      {
+       "id": "phim_viet",
+       "label": "Phim Việt"
+      },
+      {
+       "id": "phim_hoa_ngu",
+       "label": "Phim Hoa ngữ"
+      },
+      {
+       "id": "phim_tai_lieu",
+       "label": "Phim tài liệu"
+      },
+      {
+       "id": "phim_sieu_anh_hung",
+       "label": "Phim siêu anh hùng"
+      },
+      {
+       "id": "phim_vien_tuong",
+       "label": "Phim viễn tưởng"
+      },
+      {
+       "id": "gameshow_thuc_te",
+       "label": "Gameshow thực tế"
+      },
+      {
+       "id": "ca_nhac_concert",
+       "label": "Ca nhạc, concert"
+      },
+      {
+       "id": "phim_trinh_tham",
+       "label": "Phim trinh thám"
+      },
+      {
+       "id": "anime",
+       "label": "Anime"
+      },
+      {
+       "id": "phim_co_trang",
+       "label": "Phim cổ trang"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "play",
+   "icon": "sports_esports",
+   "color": "#26A69A",
+   "title": "Chơi gì?",
+   "subtitle": "Cuối tuần đi đâu, làm gì",
+   "wheels": [
+    {
+     "key": "play",
+     "name": "Chơi gì?",
+     "items": [
+      {
+       "id": "a_bong",
+       "label": "Đá bóng"
+      },
+      {
+       "id": "cau_long",
+       "label": "Cầu lông"
+      },
+      {
+       "id": "boi_loi",
+       "label": "Bơi lội"
+      },
+      {
+       "id": "ap_xe",
+       "label": "Đạp xe"
+      },
+      {
+       "id": "board_game",
+       "label": "Board game"
+      },
+      {
+       "id": "ma_soi",
+       "label": "Ma sói"
+      },
+      {
+       "id": "karaoke",
+       "label": "Karaoke"
+      },
+      {
+       "id": "co_tuong",
+       "label": "Cờ tướng"
+      },
+      {
+       "id": "i_xem_phim_rap",
+       "label": "Đi xem phim rạp"
+      },
+      {
+       "id": "dao_cong_vien",
+       "label": "Dạo công viên"
+      },
+      {
+       "id": "ca_phe_voi_ban",
+       "label": "Cà phê với bạn"
+      },
+      {
+       "id": "bowling",
+       "label": "Bowling"
+      },
+      {
+       "id": "choi_ien_tu",
+       "label": "Chơi điện tử"
+      },
+      {
+       "id": "nau_an_cung_nhau",
+       "label": "Nấu ăn cùng nhau"
+      },
+      {
+       "id": "picnic",
+       "label": "Picnic"
+      },
+      {
+       "id": "i_cho_em",
+       "label": "Đi chợ đêm"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "truth_dare",
+   "icon": "theater_comedy",
+   "color": "#EC407A",
+   "title": "Thật hay Thách",
+   "subtitle": "Trò chơi cho nhóm bạn",
+   "wheels": [
+    {
+     "key": "truth",
+     "name": "Thật",
+     "items": [
+      {
+       "id": "mon_an_ban_ghet_nhat_la_gi",
+       "label": "Món ăn bạn ghét nhất là gì?"
+      },
+      {
+       "id": "lan_gan_nhat_ban_khoc_vi_phim_la",
+       "label": "Lần gần nhất bạn khóc vì phim là khi nào?"
+      },
+      {
+       "id": "neu_co_mot_sieu_nang_luc_ban_cho",
+       "label": "Nếu có một siêu năng lực, bạn chọn gì?"
+      },
+      {
+       "id": "ban_tung_gia_vo_thich_mot_mon_qu",
+       "label": "Bạn từng giả vờ thích một món quà chưa?"
+      },
+      {
+       "id": "thoi_quen_ky_la_nhat_cua_ban_la_",
+       "label": "Thói quen kỳ lạ nhất của bạn là gì?"
+      },
+      {
+       "id": "ban_nhan_tin_voi_ai_nhieu_nhat",
+       "label": "Bạn nhắn tin với ai nhiều nhất?"
+      },
+      {
+       "id": "bai_hat_tu_khi_i_karaoke_cua_ban",
+       "label": "Bài hát tủ khi đi karaoke của bạn?"
+      },
+      {
+       "id": "noi_so_ngo_ngan_nhat_cua_ban",
+       "label": "Nỗi sợ ngớ ngẩn nhất của bạn?"
+      },
+      {
+       "id": "ky_niem_buon_cuoi_nhat_o_truong",
+       "label": "Kỷ niệm buồn cười nhất ở trường?"
+      },
+      {
+       "id": "neu_uoc_oi_ten_ban_chon_ten_gi",
+       "label": "Nếu được đổi tên, bạn chọn tên gì?"
+      },
+      {
+       "id": "ieu_ban_tu_hao_nhat_nam_nay",
+       "label": "Điều bạn tự hào nhất năm nay?"
+      },
+      {
+       "id": "cho_ngu_gat_buon_cuoi_nhat_cua_b",
+       "label": "Chỗ ngủ gật buồn cười nhất của bạn?"
+      },
+      {
+       "id": "nghe_mo_uoc_hoi_nho_cua_ban",
+       "label": "Nghề mơ ước hồi nhỏ của bạn?"
+      },
+      {
+       "id": "ung_dung_ban_mo_nhieu_nhat_moi_n",
+       "label": "Ứng dụng bạn mở nhiều nhất mỗi ngày?"
+      }
+     ]
+    },
+    {
+     "key": "dare",
+     "name": "Thách",
+     "items": [
+      {
+       "id": "hat_mot_oan_bai_hat_yeu_thich",
+       "label": "Hát một đoạn bài hát yêu thích"
+      },
+      {
+       "id": "nhay_15_giay_theo_nhac_nguoi_ben",
+       "label": "Nhảy 15 giây theo nhạc người bên trái chọn"
+      },
+      {
+       "id": "noi_noi_ong_nau_oc_3_lan_that_nh",
+       "label": "Nói \"Nồi đồng nấu ốc\" 3 lần thật nhanh"
+      },
+      {
+       "id": "bat_chuoc_giong_mot_nhan_vat_hoa",
+       "label": "Bắt chước giọng một nhân vật hoạt hình"
+      },
+      {
+       "id": "ke_mot_cau_chuyen_cuoi",
+       "label": "Kể một câu chuyện cười"
+      },
+      {
+       "id": "lam_mat_he_trong_10_giay",
+       "label": "Làm mặt hề trong 10 giây"
+      },
+      {
+       "id": "noi_giong_robot_en_luot_sau",
+       "label": "Nói giọng robot đến lượt sau"
+      },
+      {
+       "id": "khen_that_long_tung_nguoi_trong_",
+       "label": "Khen thật lòng từng người trong nhóm"
+      },
+      {
+       "id": "ve_nguoi_ben_phai_trong_30_giay",
+       "label": "Vẽ người bên phải trong 30 giây"
+      },
+      {
+       "id": "ung_mot_chan_trong_20_giay",
+       "label": "Đứng một chân trong 20 giây"
+      },
+      {
+       "id": "dien_ta_mot_con_vat_cho_moi_nguo",
+       "label": "Diễn tả một con vật cho mọi người đoán"
+      },
+      {
+       "id": "oc_bang_chu_cai_nguoc_tu_z",
+       "label": "Đọc bảng chữ cái ngược từ Z"
+      },
+      {
+       "id": "nhin_cuoi_15_giay_khi_ca_nhom_ch",
+       "label": "Nhịn cười 15 giây khi cả nhóm chọc"
+      },
+      {
+       "id": "at_biet_danh_vui_cho_moi_nguoi",
+       "label": "Đặt biệt danh vui cho mọi người"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "yes_no",
+   "icon": "thumbs_up_down",
+   "color": "#FFA726",
+   "title": "Có/Không",
+   "subtitle": "Để vòng quay quyết định",
+   "normalOnly": true,
+   "wheels": [
+    {
+     "key": "yes_no",
+     "name": "Có/Không",
+     "items": [
+      {
+       "id": "co",
+       "label": "Có"
+      },
+      {
+       "id": "khong",
+       "label": "Không"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

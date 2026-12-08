@@ -22,11 +22,8 @@ class ReleaseConfig {
 
   static const String assetPath = 'config/app_release.json';
 
-  static ReleaseConfig _current = const ReleaseConfig();
-  static ReleaseConfig get current => _current;
-
-  /// Test hook.
-  static set current(ReleaseConfig value) => _current = value;
+  /// The loaded values (tests may assign directly).
+  static ReleaseConfig current = const ReleaseConfig();
 
   factory ReleaseConfig.fromJson(Map<String, dynamic> json) {
     String s(String key) {
@@ -49,12 +46,12 @@ class ReleaseConfig {
       final raw = await (bundle ?? rootBundle).loadString(assetPath);
       final decoded = jsonDecode(raw);
       if (decoded is Map<String, dynamic>) {
-        _current = ReleaseConfig.fromJson(decoded);
+        current = ReleaseConfig.fromJson(decoded);
       }
     } catch (_) {
-      _current = const ReleaseConfig();
+      current = const ReleaseConfig();
     }
-    return _current;
+    return current;
   }
 
   bool get hasPrivacyPolicy =>
