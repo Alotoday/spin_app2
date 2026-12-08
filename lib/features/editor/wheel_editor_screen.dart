@@ -358,6 +358,7 @@ class _WheelEditorScreenState extends State<WheelEditorScreen> {
                 Padding(
                   padding: const EdgeInsets.only(right: 10),
                   child: InkWell(
+                    key: Key('skin-${skin.id}'),
                     borderRadius: BorderRadius.circular(16),
                     onTap: () => _selectSkin(skin),
                     child: Container(

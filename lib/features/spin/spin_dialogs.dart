@@ -85,7 +85,7 @@ class _ResultDialogState extends State<_ResultDialog> {
                       icon: _sharing ? const SizedBox(width: 16, height: 16, child: CircularProgressIndicator(strokeWidth: 2)) : const Icon(Icons.ios_share_rounded),
                       label: Text('result.share'.tr()),
                     ),
-                    TextButton(onPressed: () => Navigator.pop(context, ResultAction.close), child: Text('result.close'.tr())),
+                    TextButton(key: const Key('result-close'), onPressed: () => Navigator.pop(context, ResultAction.close), child: Text('result.close'.tr())),
                   ]),
                 ]),
               ),

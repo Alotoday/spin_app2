@@ -24,7 +24,7 @@ Future<AppServices> setUpServices([Map<String, Object> values = const {}]) async
   return AppServices.I = AppServices.create(prefs, buildNumber: 10, versionName: '2.0.0', consent: NoConsent());
 }
 
-Future<void> pumpApp(WidgetTester tester, Widget home, {String lang = 'vi'}) async {
+Future<void> pumpApp(WidgetTester tester, Widget home, {String lang = 'vi', bool settle = true}) async {
   tester.view.physicalSize = const Size(1080, 2340);
   tester.view.devicePixelRatio = 2.75;
   addTearDown(tester.view.reset);
@@ -45,5 +45,5 @@ Future<void> pumpApp(WidgetTester tester, Widget home, {String lang = 'vi'}) asy
     }
     await Future<void>.delayed(const Duration(milliseconds: 100));
   });
-  await tester.pumpAndSettle();
+  if (settle) await tester.pumpAndSettle();
 }

@@ -8,6 +8,9 @@ import 'package:lucky_round/features/onboarding/onboarding_screen.dart';
 import 'package:lucky_round/features/settings/settings_screen.dart';
 import 'package:lucky_round/features/shell/home_shell.dart';
 import 'package:lucky_round/features/spin/spin_screen.dart';
+import 'package:lucky_round/features/splash/splash_screen.dart';
+import 'package:lucky_round/features/update/app_gate.dart';
+import 'package:lucky_round/remote/remote_config.dart';
 
 import '../support/app_harness.dart';
 
@@ -203,5 +206,25 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Settings'), findsOneWidget);
     expect(s.settings.language, 'en');
+  });
+
+  testWidgets('optional update arriving during splash: prompt stays, Home replaces Splash (no back arrow)', (tester) async {
+    final s = await setUpServices();
+    AppGateTestHooks.reset();
+    await pumpApp(tester, const SplashScreen(maxWait: Duration(milliseconds: 500)), settle: false);
+    // Config with a newer optional version lands while Splash is showing.
+    s.config.current.value = const RemoteConfig(update: UpdateConfig(latestVersionCode: 11, minVersionCode: 0, latestVersionName: '2.1.0'));
+    await tester.pump();
+    await tester.pump();
+    expect(find.byType(OptionalUpdateDialog), findsOneWidget);
+    await tester.pump(const Duration(milliseconds: 600)); // Splash navigates
+    for (var i = 0; i < 10; i++) {
+      await tester.pump(const Duration(milliseconds: 100));
+    }
+    expect(find.byType(OptionalUpdateDialog), findsOneWidget, reason: 'the prompt must survive the Splash → Home swap');
+    expect(find.byType(SplashScreen), findsNothing);
+    expect(find.byType(HomeShell), findsOneWidget);
+    expect(find.byType(BackButton), findsNothing);
+    await tester.pump(const Duration(seconds: 6)); // let the network timeout timer expire
   });
 }

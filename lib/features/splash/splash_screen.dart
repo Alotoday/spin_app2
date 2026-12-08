@@ -24,14 +24,28 @@ class _SplashScreenState extends State<SplashScreen> {
   }
 
   Future<void> _start() async {
-    final adsReady = AppServices.I.ads.init().catchError((_) {});
+    final s = AppServices.I;
+    // Consent and ads start once the config refresh settles (≤ 4 s timeout in the
+    // client), so a remote "ads off" also applies on a fresh install. The user
+    // never waits for this: navigation happens after at most [maxWait].
+    final adsReady = s.config.refresh().catchError((_) {}).then((_) => s.ads.init()).catchError((_) {});
     await Future.any([adsReady, Future<void>.delayed(widget.maxWait)]);
     if (!mounted) return;
     final done = AppServices.I.settings.onboardingDone;
-    Navigator.of(context).pushReplacement(PageRouteBuilder(
+    final next = PageRouteBuilder<void>(
       pageBuilder: (_, __, ___) => done ? const HomeShell() : const OnboardingScreen(),
       transitionsBuilder: (_, a, __, child) => FadeTransition(opacity: a, child: child),
-    ));
+    );
+    final nav = Navigator.of(context);
+    final self = ModalRoute.of(context)!;
+    if (self.isCurrent) {
+      nav.pushReplacement(next);
+    } else {
+      // A dialog (e.g. the optional-update prompt, shown as soon as the config
+      // arrives) sits on top: pushReplacement would replace the dialog and
+      // leave Splash underneath. Swap only this route, keep the dialog.
+      nav.replace(oldRoute: self, newRoute: next);
+    }
   }
 
   @override

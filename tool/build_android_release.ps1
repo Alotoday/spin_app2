@@ -9,6 +9,10 @@
     Cờ --dart-define USE_NEXT_GEN_SDK=true là BẮT BUỘC: thiếu cờ, app âm thầm rơi về
     Google Mobile Ads SDK legacy mà không có warning nào.
 
+    Trước khi build: điền config/app_release.json (Rewarded + Interstitial thật,
+    privacy_policy_url). Gradle dừng build release với thông báo rõ nếu thiếu.
+    -ApiBaseUrl đổi địa chỉ AdHub (mặc định trong app: https://api.huongnguyenads.com).
+
     Script không đọc, không ghi và không log credential ký release
     (android/key.properties do Gradle tự đọc).
 
@@ -18,7 +22,8 @@
 
 [CmdletBinding()]
 param(
-    [switch]$SkipClean
+    [switch]$SkipClean,
+    [string]$ApiBaseUrl = ''
 )
 
 $ErrorActionPreference = 'Stop'
@@ -44,6 +49,9 @@ function Invoke-Step {
 }
 
 $nextGen = @('--dart-define', 'USE_NEXT_GEN_SDK=true')
+if ($ApiBaseUrl -ne '') {
+    $nextGen += @('--dart-define', "API_BASE_URL=$ApiBaseUrl")
+}
 
 try {
     $started = Get-Date
@@ -52,9 +60,7 @@ try {
         Invoke-Step -Name 'flutter clean' -Arguments @('clean')
     }
     Invoke-Step -Name 'flutter pub get' -Arguments @('pub', 'get')
-    # Chỉ error mới chặn build. Dự án còn 42 issue warning/info tồn đọng từ trước Gate 3
-    # (unused_import, deprecated_member_use); dọn chúng nằm ngoài phạm vi build script.
-    Invoke-Step -Name 'flutter analyze' -Arguments @('analyze', '--no-fatal-infos', '--no-fatal-warnings')
+    Invoke-Step -Name 'flutter analyze' -Arguments @('analyze')
     Invoke-Step -Name 'flutter test' -Arguments @('test')
     Invoke-Step -Name 'flutter build apk --release' -Arguments (@('build', 'apk', '--release') + $nextGen)
     Invoke-Step -Name 'flutter build appbundle --release' -Arguments (@('build', 'appbundle', '--release') + $nextGen)

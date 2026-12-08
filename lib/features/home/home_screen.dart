@@ -11,8 +11,11 @@ import 'package:lucky_round/features/spin/wheel_view.dart';
 import 'package:lucky_round/ui/palette.dart';
 import 'package:lucky_round/ui/widgets.dart';
 
-Future<void> openWheel(BuildContext context, Wheel wheel) =>
-    Navigator.of(context).push(MaterialPageRoute(builder: (_) => SpinScreen(wheel: wheel)));
+Future<void> openWheel(BuildContext context, Wheel wheel) {
+  // A floating toast from Home would sit over the SPIN button.
+  ScaffoldMessenger.of(context).hideCurrentSnackBar();
+  return Navigator.of(context).push(MaterialPageRoute(builder: (_) => SpinScreen(wheel: wheel)));
+}
 
 /// Home (SPEC-APP §3.3). No ads on this screen.
 class HomeScreen extends StatefulWidget {

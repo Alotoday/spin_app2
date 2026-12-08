@@ -79,9 +79,9 @@ flutter {
 // ids of the AdMob publisher declared in AndroidManifest.xml, and a privacy policy
 // URL. Debug builds never read these ids (they use Google's test ads).
 //
-// For a local test build only, set the Gradle property allowTestAdUnits=true
-// (env ORG_GRADLE_PROJECT_allowTestAdUnits=true) to accept Google test ids and a
-// missing privacy URL. Never upload such a build.
+// For a local test build only, pass the Gradle property allowTestAdUnits=true
+// (flutter build ... --android-project-arg=allowTestAdUnits=true) to accept
+// Google test ids and a missing privacy URL. Never upload such a build.
 // ---------------------------------------------------------------------------
 val verifyReleaseConfig by tasks.registering {
     group = "verification"
@@ -129,7 +129,7 @@ val verifyReleaseConfig by tasks.registering {
             throw GradleException(
                 "\n\nRelease build stopped: config/app_release.json is not ready.\n  - " +
                     errors.joinToString("\n  - ") +
-                    "\n\nFill in the real AdMob ad unit ids (AdMob → Apps → LuckyRound → Ad units) and the" +
+                    "\n\nFill in the real AdMob ad unit ids (AdMob > Apps > LuckyRound > Ad units) and the" +
                     "\nprivacy policy link, then build again. Debug builds are not affected.\n"
             )
         }
