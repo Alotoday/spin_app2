@@ -68,5 +68,21 @@
   "confirm_watch_ad_3": "vào tài khoản của bạn.",
   "Stats": "Thống kê",
   "Customize": "Tuỳ chỉnh",
-  "Home": "Trang chủ"
+  "Home": "Trang chủ",
+  "update": {
+    "optional_title": "Đã có bản cập nhật",
+    "optional_body": "Phiên bản {} đã có trên Google Play.",
+    "later": "Để sau",
+    "update": "Cập nhật",
+    "force_title": "Vui lòng cập nhật LuckyRound",
+    "force_body": "Phiên bản này không còn được hỗ trợ. Cập nhật để tiếp tục quay."
+  },
+  "maintenance": {
+    "title": "Chúng tôi sẽ quay lại ngay",
+    "body": "LuckyRound đang bảo trì. Vui lòng thử lại sau ít phút.",
+    "retry": "Thử lại"
+  },
+  "settings": {
+    "privacy_policy": "Chính sách quyền riêng tư"
+  }
 }

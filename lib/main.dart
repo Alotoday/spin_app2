@@ -6,15 +6,20 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:lucky_round/config/app_defaults.dart';
-import 'package:lucky_round/features/app_update/widgets/app_update_gate.dart';
+import 'package:lucky_round/config/release_config.dart';
+import 'package:lucky_round/features/update/app_gate.dart';
+import 'package:lucky_round/remote/remote_config_service.dart';
+import 'package:package_info_plus/package_info_plus.dart';
 import 'package:lucky_round/features/home/screen/home_screen.dart';
 import 'package:lucky_round/features/system_config/repositories/system_config_repository.dart';
 import 'package:lucky_round/services/ads/rewarded_ad_session.dart';
-import 'package:lucky_round/services/remote_config/remote_config_repository.dart';
 import 'package:lucky_round/services/shared_preferences/user_storage.dart';
 import 'package:flutter_native_splash/flutter_native_splash.dart';
 
 late SharedPreferences sharedPrefs;
+late RemoteConfigService remoteConfig;
+int appBuildNumber = 0;
+final GlobalKey<NavigatorState> navigatorKey = GlobalKey<NavigatorState>();
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -27,6 +32,11 @@ void main() async {
   sharedPrefs = await SharedPreferences.getInstance();
   await _initialStorageService();
   await SystemConfigRepository.instance.seedInitialUserData();
+  await ReleaseConfig.load();
+  remoteConfig = RemoteConfigService(prefs: sharedPrefs)..loadCached();
+  try {
+    appBuildNumber = int.tryParse((await PackageInfo.fromPlatform()).buildNumber) ?? 0;
+  } catch (_) {}
 
   // Không await network trước runApp: app luôn mở và quay được kể cả khi
   // API lỗi hoặc thiết bị offline.
@@ -46,6 +56,8 @@ void main() async {
   );
 
   unawaited(_bootstrapRemoteServices());
+  // Refresh on resume when the cached config is older than ttl_sec.
+  AppLifecycleListener(onResume: () => unawaited(remoteConfig.refresh()));
 }
 
 Future<void> _initialStorageService() async {
@@ -57,11 +69,8 @@ Future<void> _initialStorageService() async {
 /// Chạy nền sau `runApp()`: nạp cache → fetch config → chuẩn bị quảng cáo
 /// đúng một lần cho cả phiên. Ad được giữ lại, chỉ hiển thị khi người dùng bấm.
 Future<void> _bootstrapRemoteServices() async {
-  await RemoteConfigRepository.instance.bootstrap();
-  final snapshot = RemoteConfigRepository.instance.snapshot.value;
-  await RewardedAdSession.instance.prepareOnce(
-    snapshot.isUsable ? snapshot.config : null,
-  );
+  await remoteConfig.refresh();
+  await RewardedAdSession.instance.prepareOnce(remoteConfig.value.ads);
 }
 
 class MyApp extends StatelessWidget {
@@ -108,8 +117,14 @@ class MyApp extends StatelessWidget {
       locale: context.locale,
       supportedLocales: context.supportedLocales,
       localizationsDelegates: context.localizationDelegates,
-      builder: (context, child) =>
-          AppUpdateGate(child: child ?? const SizedBox.shrink()),
+      navigatorKey: navigatorKey,
+      builder: (context, child) => AppGate(
+        config: remoteConfig,
+        prefs: sharedPrefs,
+        buildNumber: appBuildNumber,
+        navigatorKey: navigatorKey,
+        child: child ?? const SizedBox.shrink(),
+      ),
       home: const HomeScreen(),
     );
   }

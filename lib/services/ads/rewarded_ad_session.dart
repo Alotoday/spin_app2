@@ -4,7 +4,9 @@ import 'package:flutter/foundation.dart';
 import 'package:google_mobile_ads/google_mobile_ads.dart';
 import 'package:lucky_round/services/ads/ad_unit_resolver.dart';
 import 'package:lucky_round/services/ads/consent_gateway.dart';
-import 'package:lucky_round/services/remote_config/remote_config_models.dart';
+import 'package:lucky_round/ads/ad_ids.dart';
+import 'package:lucky_round/ads/ad_unit_resolver.dart' as v2;
+import 'package:lucky_round/remote/remote_config.dart';
 
 enum RewardedPhase {
   /// Chưa chuẩn bị lần nào trong phiên.
@@ -61,7 +63,7 @@ class RewardedAdSession {
   /// Bước 3-7 của trình tự khởi động: consent → canRequestAds → kiểm tra cấu
   /// hình → `MobileAds.initialize()` → `RewardedAd.load()`. Mỗi phần đúng một
   /// lần cho cả phiên. Ad được giữ lại, KHÔNG tự động show.
-  Future<void> prepareOnce(RemoteConfig? config) async {
+  Future<void> prepareOnce(AdsConfig? ads) async {
     if (_prepareAttemptedThisSession) return;
     _prepareAttemptedThisSession = true;
     phase.value = RewardedPhase.preparing;
@@ -73,14 +75,14 @@ class RewardedAdSession {
         return;
       }
 
-      final decision = AdUnitResolver.resolveRewarded(config);
-      if (decision is AdUnitBlocked) {
-        _markUnavailable(decision.reason);
+      final unitId = v2.AdUnitResolver.resolve(AdFormat.rewarded, ads ?? const AdsConfig());
+      if (unitId == null) {
+        _markUnavailable(AdBlockReason.adsDisabled);
         return;
       }
 
       await MobileAds.instance.initialize();
-      await _loadOnce((decision as UseAdUnit).adUnitId);
+      await _loadOnce(unitId);
     } catch (_) {
       _markUnavailable(AdBlockReason.missingConfig);
     }

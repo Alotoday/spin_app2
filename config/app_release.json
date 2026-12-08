@@ -1,0 +1,8 @@
+{
+  "_comment": "Release-only settings. Fill these before building a release. Debug builds ignore the ad unit ids and use Google test ads. A release build fails if rewarded/interstitial are missing or not from the publisher in AndroidManifest (ca-app-pub-8286460050735630~...).",
+  "admob_rewarded_android": "",
+  "admob_interstitial_android": "",
+  "admob_app_open_android": "",
+  "privacy_policy_url": "",
+  "support_email": ""
+}

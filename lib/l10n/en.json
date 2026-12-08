@@ -67,5 +67,21 @@
   "confirm_watch_ad_3": "into your account.",
   "Stats": "Statistics",
   "Customize": "Customize",
-  "Home": "Home"
+  "Home": "Home",
+  "update": {
+    "optional_title": "Update available",
+    "optional_body": "Version {} is available on Google Play.",
+    "later": "Later",
+    "update": "Update",
+    "force_title": "Please update LuckyRound",
+    "force_body": "This version is no longer supported. Update to keep spinning."
+  },
+  "maintenance": {
+    "title": "We'll be right back",
+    "body": "LuckyRound is under maintenance. Please try again in a little while.",
+    "retry": "Try again"
+  },
+  "settings": {
+    "privacy_policy": "Privacy policy"
+  }
 }
