@@ -25,6 +25,12 @@ class FakeGmaPlatform {
 
   int? _lastLoadedAdId;
 
+  /// Last ad id loaded by each load method (loadRewardedAd, loadInterstitialAd...).
+  final Map<String, int> lastAdIdByLoad = <String, int>{};
+
+  /// Ad unit ids requested, in order.
+  final List<String> requestedUnits = <String>[];
+
   int countOf(String method) =>
       calls.where((MethodCall c) => c.method == method).length;
 
@@ -59,7 +65,11 @@ class FakeGmaPlatform {
       case 'MobileAds#initialize':
         return InitializationStatus(<String, AdapterStatus>{});
       case 'loadRewardedAd':
+      case 'loadInterstitialAd':
+      case 'loadAppOpenAd':
         _lastLoadedAdId = call.arguments['adId'] as int;
+        lastAdIdByLoad[call.method] = _lastLoadedAdId!;
+        requestedUnits.add(call.arguments['adUnitId'] as String);
         return null;
       default:
         return null;
@@ -80,27 +90,31 @@ class FakeGmaPlatform {
     }
   }
 
-  Future<void> emitAdLoaded() => _emit('onAdLoaded');
+  Future<void> emitAdLoaded({String load = 'loadRewardedAd'}) => _emit('onAdLoaded', const {}, lastAdIdByLoad[load]);
 
-  Future<void> emitAdFailedToLoad() =>
+  Future<void> emitAdFailedToLoad({String load = 'loadRewardedAd'}) =>
       _emit('onAdFailedToLoad', <String, Object?>{
         'loadAdError': LoadAdError(3, 'test-domain', 'no fill', null),
-      });
+      }, lastAdIdByLoad[load]);
 
-  Future<void> emitUserEarnedReward() => _emit(
+  Future<void> emitUserEarnedReward({String load = 'loadRewardedAd'}) => _emit(
     'onRewardedAdUserEarnedReward',
     <String, Object?>{'rewardItem': RewardItem(10, 'coins')},
+    lastAdIdByLoad[load],
   );
 
-  Future<void> emitAdDismissed() => _emit('onAdDismissedFullScreenContent');
+  Future<void> emitAdShowed({String load = 'loadRewardedAd'}) => _emit('onAdShowedFullScreenContent', const {}, lastAdIdByLoad[load]);
+
+  Future<void> emitAdDismissed({String load = 'loadRewardedAd'}) => _emit('onAdDismissedFullScreenContent', const {}, lastAdIdByLoad[load]);
 
   Future<void> _emit(
     String eventName, [
     Map<String, Object?> extra = const <String, Object?>{},
+    int? adId,
   ]) async {
     final ByteData message = _adsCodec.encodeMethodCall(
       MethodCall('onAdEvent', <dynamic, dynamic>{
-        'adId': _lastLoadedAdId,
+        'adId': adId ?? _lastLoadedAdId,
         'eventName': eventName,
         ...extra,
       }),

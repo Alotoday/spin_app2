@@ -21,9 +21,15 @@ class ConsentResult {
   );
 }
 
+/// Abstraction used by AdManager (tests pass a fake).
+abstract class ConsentProvider {
+  Future<ConsentResult> ensureReady();
+  Future<String?> showPrivacyOptionsForm();
+}
+
 /// Cổng UMP: chạy đúng một lần mỗi phiên, mọi lỗi đều được chặn lại tại đây.
 /// Lỗi consent làm tắt quảng cáo, không bao giờ làm app dừng hoặc crash.
-class ConsentGateway {
+class ConsentGateway implements ConsentProvider {
   ConsentGateway._privateConstructor();
 
   static final ConsentGateway _instance = ConsentGateway._privateConstructor();
@@ -36,6 +42,7 @@ class ConsentGateway {
 
   /// Memoized: mọi caller cùng await một Future, không thể chạy
   /// `requestConsentInfoUpdate` hai lần trong một phiên.
+  @override
   Future<ConsentResult> ensureReady() => _readyFuture ??= _run();
 
   Future<ConsentResult> _run() async {
@@ -64,12 +71,18 @@ class ConsentGateway {
     }
   }
 
-  /// Chỉ áp dụng ở kDebugMode để QA mô phỏng geography EEA qua đúng cơ chế
-  /// chính thức của UMP SDK (không giả lập response) — verify consent form
-  /// thật hiện lên đúng điều kiện. Không bao giờ ảnh hưởng release.
-  ConsentDebugSettings? get _debugSettingsOrNull => kDebugMode
-      ? ConsentDebugSettings(debugGeography: DebugGeography.debugGeographyEea)
-      : null;
+  /// QA only: `--dart-define=UMP_DEBUG_GEOGRAPHY=eea` (or `us`) makes the UMP SDK
+  /// treat the device as being in that region. Ignored in release builds.
+  static const String _debugGeography = String.fromEnvironment('UMP_DEBUG_GEOGRAPHY');
+
+  ConsentDebugSettings? get _debugSettingsOrNull {
+    if (kReleaseMode) return null;
+    return switch (_debugGeography) {
+      'eea' => ConsentDebugSettings(debugGeography: DebugGeography.debugGeographyEea),
+      'us' => ConsentDebugSettings(debugGeography: DebugGeography.debugGeographyRegulatedUsState),
+      _ => null,
+    };
+  }
 
   /// API là callback-based; bọc bằng Completer để await được.
   /// Trả về null nếu thành công, hoặc mô tả lỗi nếu thất bại.
@@ -104,6 +117,7 @@ class ConsentGateway {
 
   /// Entry point "Privacy choices"; chỉ hiển thị khi
   /// [ConsentResult.privacyOptionsRequired] là true.
+  @override
   Future<String?> showPrivacyOptionsForm() async {
     final completer = Completer<String?>();
     try {

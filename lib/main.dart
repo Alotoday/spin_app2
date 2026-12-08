@@ -12,13 +12,12 @@ import 'package:lucky_round/remote/remote_config_service.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 import 'package:lucky_round/features/home/screen/home_screen.dart';
 import 'package:lucky_round/features/system_config/repositories/system_config_repository.dart';
-import 'package:lucky_round/services/ads/rewarded_ad_session.dart';
+import 'package:lucky_round/app_services.dart';
 import 'package:lucky_round/services/shared_preferences/user_storage.dart';
 import 'package:flutter_native_splash/flutter_native_splash.dart';
 
 late SharedPreferences sharedPrefs;
 late RemoteConfigService remoteConfig;
-int appBuildNumber = 0;
 final GlobalKey<NavigatorState> navigatorKey = GlobalKey<NavigatorState>();
 
 void main() async {
@@ -33,10 +32,16 @@ void main() async {
   await _initialStorageService();
   await SystemConfigRepository.instance.seedInitialUserData();
   await ReleaseConfig.load();
-  remoteConfig = RemoteConfigService(prefs: sharedPrefs)..loadCached();
+  var buildNumber = 0;
+  var versionName = '';
   try {
-    appBuildNumber = int.tryParse((await PackageInfo.fromPlatform()).buildNumber) ?? 0;
+    final info = await PackageInfo.fromPlatform();
+    buildNumber = int.tryParse(info.buildNumber) ?? 0;
+    versionName = info.version;
   } catch (_) {}
+  AppServices.I = AppServices.create(sharedPrefs, buildNumber: buildNumber, versionName: versionName);
+  remoteConfig = AppServices.I.config;
+  await AppServices.I.counters.startSession();
 
   // Không await network trước runApp: app luôn mở và quay được kể cả khi
   // API lỗi hoặc thiết bị offline.
@@ -69,8 +74,9 @@ Future<void> _initialStorageService() async {
 /// Chạy nền sau `runApp()`: nạp cache → fetch config → chuẩn bị quảng cáo
 /// đúng một lần cho cả phiên. Ad được giữ lại, chỉ hiển thị khi người dùng bấm.
 Future<void> _bootstrapRemoteServices() async {
-  await remoteConfig.refresh();
-  await RewardedAdSession.instance.prepareOnce(remoteConfig.value.ads);
+  // Consent + ads do not wait for the network; the config refresh runs in parallel.
+  unawaited(remoteConfig.refresh());
+  await AppServices.I.ads.init();
 }
 
 class MyApp extends StatelessWidget {
@@ -121,7 +127,7 @@ class MyApp extends StatelessWidget {
       builder: (context, child) => AppGate(
         config: remoteConfig,
         prefs: sharedPrefs,
-        buildNumber: appBuildNumber,
+        buildNumber: AppServices.I.buildNumber,
         navigatorKey: navigatorKey,
         child: child ?? const SizedBox.shrink(),
       ),

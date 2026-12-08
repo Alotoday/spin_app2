@@ -3,7 +3,7 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:lucky_round/features/user_point/repositories/user_point_repository.dart';
 import 'package:lucky_round/config/app_defaults.dart';
-import 'package:lucky_round/services/ads/consent_gateway.dart';
+import 'package:lucky_round/ads/consent_gateway.dart';
 import 'package:lucky_round/widgets/button_ads_widget.dart';
 import 'package:lucky_round/widgets/custom_container_widget.dart';
 

@@ -3,7 +3,8 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:lucky_round/config/app_defaults.dart';
 import 'package:lucky_round/features/user_point/repositories/user_point_repository.dart';
-import 'package:lucky_round/services/ads/rewarded_ad_session.dart';
+import 'package:lucky_round/ads/ad_manager.dart';
+import 'package:lucky_round/app_services.dart';
 import 'package:lucky_round/widgets/dialog_watch_ad_widget.dart';
 
 class ButtonAdsWidget extends StatefulWidget {
@@ -34,8 +35,8 @@ class _ButtonAdsWidgetState extends State<ButtonAdsWidget> {
           padding:
               widget.padding ??
               const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
-          child: ValueListenableBuilder<RewardedPhase>(
-            valueListenable: RewardedAdSession.instance.phase,
+          child: ValueListenableBuilder<AdState>(
+            valueListenable: AppServices.I.ads.rewardedState,
             builder: (context, phase, _) {
               final isEnabled = _isEnabled(phase, isOutOfPoint);
               final isPending = widget.isReward && _isPendingPhase(phase);
@@ -105,21 +106,18 @@ class _ButtonAdsWidgetState extends State<ButtonAdsWidget> {
 
   /// Quảng cáo đang trên đường tới trạng thái `ready`; người dùng cần biết là
   /// nút sẽ dùng được, khác hẳn với `consumed`/`unavailable` (trạng thái cuối).
-  bool _isPendingPhase(RewardedPhase phase) =>
-      phase == RewardedPhase.idle ||
-      phase == RewardedPhase.preparing ||
-      phase == RewardedPhase.loading ||
-      phase == RewardedPhase.showing;
+  bool _isPendingPhase(AdState phase) =>
+      phase == AdState.idle || phase == AdState.loading || phase == AdState.showing;
 
-  bool _isEnabled(RewardedPhase phase, bool isOutOfPoint) {
+  bool _isEnabled(AdState phase, bool isOutOfPoint) {
     if (_handlingTap) return false;
-    if (widget.isReward) return RewardedAdSession.instance.canShow;
+    if (widget.isReward) return AppServices.I.ads.rewardedReady;
     return !isOutOfPoint;
   }
 
-  String _titleButton(RewardedPhase phase, bool isOutOfPoint) {
+  String _titleButton(AdState phase, bool isOutOfPoint) {
     if (!widget.isReward) return 'see_result'.tr();
-    if (phase == RewardedPhase.ready) return 'watch_ad_to_earn_points'.tr();
+    if (phase == AdState.ready) return 'watch_ad_to_earn_points'.tr();
     if (_isPendingPhase(phase)) return 'ad_loading'.tr();
     return 'ad_unavailable'.tr();
   }
@@ -142,12 +140,14 @@ class _ButtonAdsWidgetState extends State<ButtonAdsWidget> {
     }
   }
 
-  /// Điểm được cộng **chỉ** trong `onReward` của `RewardedAdSession`, tức là
+  /// Điểm được cộng **chỉ** trong `onReward` của `AdManager`, tức là
   /// callback `onUserEarnedReward` đã được chống trùng ở tầng service.
   Future<void> _watchAds() async {
-    await RewardedAdSession.instance.showOnce(
+    final ads = AppServices.I.ads;
+    final reward = AppServices.I.config.value.economy.rewardPoints;
+    await ads.showRewarded(
       onReward: () async {
-        await UserPointRepository.instance.addPoint(1);
+        await AppServices.I.economy.addPoints(reward);
         await widget.onCaculate();
       },
     );
